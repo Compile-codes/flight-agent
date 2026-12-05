@@ -1,0 +1,12 @@
+fastapi>=0.165
+uvicorn[standard]>=0.30
+pydantic>=2.10
+pydantic-settings>=2.6
+sqlalchemy>=2.0
+sqlalchemy-libsql>=0.2    # Turso (sqlite+libsql://)
+httpx>=0.27
+litellm>=1.60
+langgraph>=1.0
+celery[redis]>=5.4
+redis>=5.0
+mcp>=2.0

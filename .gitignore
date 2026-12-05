@@ -1,0 +1,12 @@
+backend/.venv/
+**/__pycache__/
+*.db
+.env
+node_modules/
+.next/
+
+# Local design notes (not part of the repo)
+frontend/PRODUCT.md
+frontend/DESIGN.md
+frontend/.impeccable/
+.DS_Store

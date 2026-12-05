@@ -1,0 +1,1343 @@
+<!doctype html>
+<!--
+  Free website template by 8B: https://8b.com/templates/keylight/
+  Source: https://github.com/8bsite/mortgage-broker-website-template
+  MIT License (code) https://8b.com/ · Photos: Unsplash License, see CREDITS.md · Fonts: Google Fonts (OFL)
+  One HTML file, no build step. Notes for people and AI agents: README.md and AGENTS.md.
+  Scroll motion: CSS scroll-driven animations and an inline script, no libraries. A GSAP build of this page: index.gsap.html.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Agent — describe a trip, get ranked flights</title>
+<meta name="description" content="Flight Agent turns a trip described in plain English into a flight search, fetches offers from Duffel, ranks them and tracks prices on a schedule.">
+<meta name="generator" content="8B Templates">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flight Agent — describe a trip, get ranked flights">
+<meta property="og:description" content="Flight Agent turns a trip described in plain English into a flight search, fetches offers from Duffel, ranks them and tracks prices on a schedule.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%2318181b'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%23ffb547'%3EF%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/hostgrotesk/v5/co3BmWBnlCJ3U42vbbfdwMjZpFjm.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* latin-ext */
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/hostgrotesk/v5/co3BmWBnlCJ3U42vbbfdwMjZqljm0U0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/hostgrotesk/v5/co3BmWBnlCJ3U42vbbfdwMjZpFjm.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style data-8b-part="layers">
+@layer tokens, base, atoms, layout, sections, scenes;
+</style>
+<style data-8b-part="tokens">
+@layer tokens {
+:root {
+  --color-1: #ffffff;
+  --color-2: #18181b;
+  --color-3: #62626b;
+  --color-4: #f4f4f5;
+  --color-5: #ffb547;
+  --color-6: #fc5f2b;
+  --color-7: #120d0a;
+  --color-8: #a1a1aa;
+  --color-9: #e4e4e7;
+  --color-10: #ffe3b3;
+  --font-1: "Host Grotesk", "Host Grotesk Fallback", Arial, sans-serif;
+  --radius-1: 0.875rem;
+  --radius-2: 999px;
+  --space-1: clamp(5rem, 13vh, 9rem);
+  --space-2: clamp(1.25rem, 4vw, 3.5rem);
+  --space-3: 0.5rem;
+  --shadow-1: 0 1.75rem 3.5rem -1.5rem color-mix(in srgb, var(--color-7) 45%, transparent);
+}
+}
+</style>
+<style data-8b-part="base">
+@layer base {
+  @font-face { font-family: "Host Grotesk Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"); font-weight: 100 549; size-adjust: 105.1%; ascent-override: 97%; descent-override: 30.4%; line-gap-override: 0%; }
+  @font-face { font-family: "Host Grotesk Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"); font-weight: 550 799; size-adjust: 93.5%; ascent-override: 109%; descent-override: 34.2%; line-gap-override: 0%; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--color-1); color: var(--color-2); font-family: var(--font-1); font-size: 1.0625rem; font-weight: 400; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+  ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+  a { color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--color-2); outline-offset: 3px; }
+  [data-ground="dark"] :focus-visible { outline-color: var(--color-1); }
+  [data-ground="dark"] .m-surface-3 :focus-visible { outline-color: var(--color-2); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  [data-loop].is-paused { animation-play-state: paused; }
+}
+</style>
+<style data-8b-part="system">
+@layer atoms {
+.m-text { font-family: var(--font-1); font-size: 1.0625rem; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; }
+.m-text-2 { font-family: var(--font-1); font-size: clamp(2.75rem, 5.4vw, 5rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.035em; text-transform: none; font-style: normal; }
+.m-text-3 { font-family: var(--font-1); font-size: clamp(2rem, 3.5vw, 3.25rem); font-weight: 400; line-height: 1.06; letter-spacing: -0.03em; text-transform: none; font-style: normal; }
+.m-text-4 { font-family: var(--font-1); font-size: clamp(1.25rem, 1.6vw, 1.5rem); font-weight: 400; line-height: 1.25; letter-spacing: -0.015em; text-transform: none; font-style: normal; }
+.m-text-5 { font-family: var(--font-1); font-size: 0.875rem; font-weight: 500; line-height: 1.35; letter-spacing: 0; text-transform: none; font-style: normal; }
+.m-text-6 { font-family: var(--font-1); font-size: 0.9375rem; font-weight: 400; line-height: 1.5; letter-spacing: 0; text-transform: none; font-style: normal; color: var(--color-3); }
+.m-text-7 { font-family: var(--font-1); font-size: 0.9375rem; font-weight: 400; line-height: 1.5; letter-spacing: 0; text-transform: none; font-style: normal; color: var(--color-8); }
+.m-text-8 { font-family: var(--font-1); font-size: clamp(1.5rem, 2.3vw, 2.125rem); font-weight: 400; line-height: 1.22; letter-spacing: -0.02em; text-transform: none; font-style: normal; }
+
+.m-btn, .m-btn-2, .m-btn-3 { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.875rem 1.5rem; border: 0; border-radius: var(--radius-2); overflow: hidden; isolation: isolate; font-family: var(--font-1); font-size: 0.9375rem; font-weight: 500; line-height: 1.1; letter-spacing: 0; text-decoration: none; white-space: nowrap; cursor: pointer; transition: color 0.35s ease; }
+.m-btn::before, .m-btn-2::before, .m-btn-3::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 100%; width: 150%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle closest-side, var(--color-10), var(--color-5) 55%, var(--color-6)); transform: translate(-50%, -50%) scale(0); transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.m-btn { background: var(--color-2); color: var(--color-1); }
+.m-btn-2 { background: var(--color-1); color: var(--color-2); }
+.m-btn-3 { background: color-mix(in srgb, var(--color-1) 16%, transparent); color: var(--color-1); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+@media (hover: hover) {
+  .m-btn:hover, .m-btn-2:hover, .m-btn-3:hover { color: var(--color-2); }
+  .m-btn:hover::before, .m-btn-2:hover::before, .m-btn-3:hover::before { transform: translate(-50%, -50%) scale(1); }
+}
+.m-btn:focus-visible::before, .m-btn-2:focus-visible::before, .m-btn-3:focus-visible::before { transform: translate(-50%, -50%) scale(1); }
+.m-btn:focus-visible, .m-btn-2:focus-visible, .m-btn-3:focus-visible { color: var(--color-2); }
+
+.m-link { font: inherit; color: inherit; text-decoration: none; padding-bottom: 0.15em; background: linear-gradient(var(--color-6), var(--color-6)) 50% 100% / 0% 2px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) { .m-link:hover { background-size: 100% 2px, 100% 1px; } }
+.m-link:focus-visible { background-size: 100% 2px, 100% 1px; }
+
+.m-iconbtn { position: relative; display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: border-color 0.35s ease; }
+.m-iconbtn__icon { position: relative; width: 1.125rem; height: 0.625rem; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.m-iconbtn__icon::before, .m-iconbtn__icon::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; }
+.m-iconbtn__icon::before { top: 0; }
+.m-iconbtn__icon::after { bottom: 0; }
+@media (hover: hover) { .m-iconbtn:hover { border-color: var(--color-6); } .m-iconbtn:hover .m-iconbtn__icon { transform: rotate(90deg); } }
+
+.m-surface { background: color-mix(in srgb, var(--color-1) 82%, transparent); color: var(--color-2); border: 1px solid color-mix(in srgb, var(--color-1) 70%, transparent); border-radius: var(--radius-1); box-shadow: var(--shadow-1); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); }
+.m-surface-2 { background: color-mix(in srgb, var(--color-7) 80%, transparent); color: var(--color-1); border: 1px solid color-mix(in srgb, var(--color-1) 14%, transparent); border-radius: var(--radius-1); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.m-surface-3 { background: var(--color-1); color: var(--color-2); border-radius: var(--radius-1); box-shadow: var(--shadow-1); }
+.m-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.7rem 0.3rem 0.35rem; border-radius: var(--radius-2); background: var(--color-1); color: var(--color-2); font-family: var(--font-1); font-size: 0.8125rem; font-weight: 500; line-height: 1.2; letter-spacing: 0; white-space: nowrap; }
+.m-badge__icon { position: relative; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--color-6); }
+.m-badge__icon::after { content: ""; position: absolute; left: 0.36rem; top: 0.22rem; width: 0.3rem; height: 0.52rem; border: solid var(--color-1); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.m-field { display: block; width: 100%; min-height: 3rem; padding: 0.8rem 1rem; border: 1px solid var(--color-9); border-radius: 0.625rem; background: var(--color-4); color: var(--color-2); font-family: var(--font-1); font-size: 1rem; font-weight: 400; line-height: 1.4; transition: border-color 0.3s ease; }
+.m-field:focus-visible { outline: 2px solid var(--color-2); outline-offset: 2px; border-color: var(--color-2); }
+}
+</style>
+<style data-8b-part="layout">
+@layer layout {
+  .container { width: min(100% - 2 * var(--space-2), 80rem); margin-inline: auto; }
+}
+</style>
+<style data-8b-part="section:navigation">
+@layer sections {
+  #navigation { position: fixed; z-index: 50; inset: 0 0 auto 0; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  #navigation.is-hidden { transform: translateY(-100%); }
+  #navigation .nav__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem; height: 4.5rem; padding-inline: var(--space-2); background: var(--color-1); color: var(--color-2); }
+  #navigation .nav__links { display: flex; gap: 1.75rem; font-size: 0.9375rem; }
+  #navigation .nav__logo { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 1.625rem; font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+  #navigation .nav__mark { width: 1rem; height: 1rem; border-radius: 50%; background: radial-gradient(circle closest-side, var(--color-10), var(--color-5) 45%, var(--color-6)); }
+  #navigation .nav__actions { display: flex; align-items: center; justify-content: flex-end; gap: 1.25rem; font-size: 0.9375rem; }
+  #navigation .nav__menu { display: none; }
+  #navigation .menu { position: fixed; z-index: 60; inset: 0; display: flex; flex-direction: column; padding: 1rem var(--space-2) 2rem; background: var(--color-1); color: var(--color-2); overflow-y: auto; }
+  #navigation .menu[hidden] { display: none; }
+  #navigation .menu__top { display: flex; justify-content: space-between; align-items: center; height: 2.5rem; margin-bottom: 2.5rem; }
+  #navigation .menu__list { display: grid; gap: 1.25rem; font-size: 2rem; letter-spacing: -0.03em; line-height: 1.1; }
+  #navigation .menu__foot { margin-top: auto; display: grid; gap: 1rem; justify-items: start; }
+  #navigation .menu__close .m-iconbtn__icon { transform: rotate(45deg); height: 0; }
+  #navigation .menu__close .m-iconbtn__icon::before { top: 0; transform: rotate(0deg); }
+  #navigation .menu__close .m-iconbtn__icon::after { bottom: auto; top: 0; transform: rotate(90deg); }
+  @media (max-width: 960px) {
+    #navigation .nav__bar { grid-template-columns: 1fr auto; height: 4rem; gap: 0.75rem; }
+    #navigation .nav__links, #navigation .nav__tel { display: none; }
+    #navigation .nav__logo { grid-row: 1; grid-column: 1; font-size: 1.5rem; }
+    #navigation .nav__actions { gap: 0.625rem; }
+    #navigation .nav__actions .m-btn { min-height: 2.5rem; padding: 0.625rem 1rem; font-size: 0.875rem; }
+    #navigation .nav__menu { display: inline-grid; }
+  }
+  @media (max-width: 360px) {
+    #navigation .nav__actions .m-btn { padding-inline: 0.8rem; }
+  }
+  @media (max-width: 389px) {
+    #navigation .nav__bar { gap: 0.5rem; }
+    #navigation .nav__logo { font-size: 1.25rem; gap: 0.375rem; }
+    #navigation .nav__actions { gap: 0.5rem; }
+    #navigation .nav__actions .m-btn { padding-inline: 0.75rem; font-size: 0.8125rem; }
+  }
+}
+</style>
+<style data-8b-part="section:opening">
+@layer sections {
+  #opening { --opening-top: var(--nav-h, 4.5rem); position: relative; display: grid; grid-template-columns: 100%; grid-template-rows: 100svh auto; background: var(--color-7); }
+  #opening .opening__stage { grid-area: 1 / 1 / 3 / 2; position: sticky; top: 0; align-self: start; height: 100svh; background: var(--color-1); }
+  #opening .opening__frame { position: absolute; inset: 0; overflow: hidden; isolation: isolate; background: var(--color-7); clip-path: inset(var(--opening-top) var(--space-3) var(--space-3) var(--space-3) round var(--radius-1)); }
+  #opening .opening__disc { --opening-disc: min(104vmin, 62rem); position: absolute; width: var(--opening-disc); height: var(--opening-disc); left: calc(62% - var(--opening-disc) / 2); top: calc(46% - var(--opening-disc) / 2); }
+  #opening .disc__intro, #opening .disc__core { position: absolute; inset: 0; border-radius: 50%; }
+  #opening .disc__core { background: radial-gradient(circle closest-side, var(--color-10), var(--color-5) 32%, var(--color-6) 62%, color-mix(in srgb, var(--color-6) 32%, transparent) 80%, transparent); }
+  #opening .opening__photo { position: absolute; inset: 0; mix-blend-mode: multiply; }
+  #opening .opening__photo-in { position: absolute; inset: 0; }
+  #opening .opening__photo img { position: absolute; bottom: 0; left: 62%; width: auto; max-width: none; height: 88%; aspect-ratio: 1600 / 1067; transform: translateX(-55%) scaleX(-1); filter: grayscale(1) contrast(1.3) brightness(1.08); -webkit-mask-image: linear-gradient(to bottom, transparent 3%, var(--color-2) 14%), linear-gradient(to right, transparent, var(--color-2) 16%, var(--color-2) 84%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 3%, var(--color-2) 14%), linear-gradient(to right, transparent, var(--color-2) 16%, var(--color-2) 84%, transparent); mask-composite: intersect; }
+  #opening .opening__first { grid-area: 1 / 1 / 2 / 2; position: relative; z-index: 1; display: flex; align-items: center; padding: calc(var(--opening-top) + 2rem) 0 2.5rem; color: var(--color-1); }
+  #opening .opening__intro { display: grid; justify-items: start; gap: 1.5rem; }
+  #opening .opening__heading { max-width: 8.6em; text-wrap: balance; }
+  #opening .opening__lead { max-width: 25rem; }
+  #opening .opening__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+  #opening .opening__checks { display: grid; gap: 0.5rem; margin-top: 0.5rem; font-size: 0.875rem; font-weight: 500; }
+  #opening .opening__checks li { display: inline-flex; align-items: center; gap: 0.5rem; }
+  #opening .opening__checks li::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--color-5); }
+  #opening .opening__second { grid-area: 2 / 1 / 3 / 2; position: relative; z-index: 1; display: flex; align-items: center; min-height: 100svh; padding: 7rem 0 5rem; color: var(--color-2); background: radial-gradient(circle farthest-corner at 61% 40%, var(--color-10), var(--color-5) 38%, var(--color-6) 100%); }
+  #opening .opening__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3rem 5rem; align-items: center; }
+  #opening .opening__copy { display: grid; gap: 1.5rem; justify-items: start; max-width: 34rem; }
+  #opening .aip { padding: 1.75rem; display: grid; gap: 0.25rem; max-width: 26rem; justify-self: end; width: 100%; }
+  #opening .aip__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+  #opening .aip__sum { font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.035em; }
+  #opening .aip__rows { display: grid; margin: 1.25rem 0 1rem; border-top: 1px solid color-mix(in srgb, var(--color-2) 14%, transparent); }
+  #opening .aip__row { --rows-lit: 1; position: relative; display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0 0.7rem 1rem; border-bottom: 1px solid color-mix(in srgb, var(--color-2) 14%, transparent); font-size: 0.9375rem; }
+  #opening .aip__row::before { content: ""; position: absolute; left: 0; top: 50%; width: 0.375rem; height: 0.375rem; margin-top: -0.1875rem; border-radius: 50%; background: var(--color-6); transform: scale(var(--rows-lit)); }
+  #opening .aip__row dd { text-align: right; font-weight: 500; }
+  @media (prefers-reduced-motion: no-preference) {
+    #opening .opening__intro { animation: opening-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+    #opening .disc__intro { animation: opening-glow 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+    #opening .opening__photo-in { animation: opening-settle 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+    #opening .disc__core { animation: opening-drift 7s ease-in-out infinite alternate; }
+    #opening .disc__core.is-paused { animation-play-state: paused; }
+  }
+  @keyframes opening-rise { from { transform: translateY(1.5rem); } }
+  @keyframes opening-glow { from { transform: scale(0.72); } }
+  @keyframes opening-settle { from { transform: scale(1.06); } }
+  @keyframes opening-drift { 0% { transform: translate(-2.75rem, 1.25rem) scale(0.96); } 100% { transform: translate(2.75rem, -1.5rem) scale(1.05); } }
+  @keyframes opening-drift-small { 0% { transform: translate(-1.5rem, 0.5rem) scale(0.97); } 100% { transform: translate(1.5rem, -1rem) scale(1.04); } }
+  @media (max-width: 960px) and (prefers-reduced-motion: no-preference) { #opening .disc__core { animation-name: opening-drift-small; } }
+  @media (max-width: 960px) {
+    #opening { --opening-top: var(--nav-h, 4rem); }
+    #opening .opening__disc { --opening-disc: min(104vw, 32rem); left: calc(56% - var(--opening-disc) / 2); top: calc(24% - var(--opening-disc) / 2); }
+    #opening .opening__photo img { top: 5%; bottom: auto; left: 56%; height: 50%; }
+    #opening .opening__first { align-items: flex-end; padding-bottom: 2.25rem; }
+    #opening .opening__intro { gap: 1.125rem; }
+    #opening .opening__lead { font-size: 1.0625rem; }
+    #opening .opening__grid { grid-template-columns: 100%; }
+    #opening .aip { justify-self: stretch; max-width: none; padding: 1.375rem; }
+    #opening .opening__second { padding: 5.5rem 0 4rem; }
+  }
+  #opening { grid-template-rows: auto; }
+  #opening .opening__second { grid-area: 1 / 1 / 2 / 2; }
+  #opening .opening__copy h1 { text-wrap: balance; }
+  #opening .opening__copy .opening__actions { align-items: center; gap: 0.75rem 1.75rem; margin-top: 0.25rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    #opening .opening__copy > * { animation: opening-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+    #opening .opening__copy > :nth-child(2) { animation-delay: 0.08s; }
+    #opening .opening__copy > :nth-child(3) { animation-delay: 0.16s; }
+    #opening .aip { animation: opening-rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards; }
+  }
+}
+</style>
+
+<style data-8b-part="section:market">
+@layer sections {
+  #market { padding: var(--space-1) 0; }
+  #market .market__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem 4rem; align-items: end; }
+  #market .market__lead { max-width: 30rem; }
+  #market .market__chart { margin-top: clamp(3rem, 8vh, 5rem); }
+  #market .market__field { position: relative; height: clamp(10rem, 30vh, 17rem); background: repeating-linear-gradient(to right, var(--color-6) 0 3px, transparent 3px calc(100% / var(--market-count))); }
+  #market .market__field.has-lines { background: none; }
+  #market .market__lines { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: flex-end; }
+  #market .market__line { flex: none; width: 3px; height: 100%; background: var(--color-6); transform-origin: 50% 100%; }
+  #market .market__line.is-bank { background: var(--color-2); }
+  #market .market__labels { position: relative; height: 3.75rem; margin-top: 1rem; }
+  #market .market__label { position: absolute; top: 0; display: grid; gap: 0.15rem; }
+  #market .market__label--bank { left: calc(var(--market-bank) / (var(--market-count) - 1) * 100%); padding-left: 0.75rem; border-left: 1px solid var(--color-2); }
+  #market .market__label--end { right: 0; text-align: right; padding-right: 0.75rem; border-right: 1px solid var(--color-6); }
+  #market .market__kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: clamp(3rem, 8vh, 5rem); padding-top: 2rem; border-top: 1px solid var(--color-9); }
+  #market .market__kinds li { display: grid; gap: 0.5rem; align-content: start; }
+  @media (max-width: 960px) {
+    #market .market__head { grid-template-columns: 100%; }
+    #market .market__line { width: 1.5px; }
+    #market .market__labels { height: 7rem; }
+    #market .market__label--end { top: 3.5rem; }
+    #market .market__kinds { grid-template-columns: 100%; gap: 1.5rem; }
+  }
+}
+</style>
+<style data-8b-part="section:method">
+@layer sections {
+  #method { padding: var(--space-1) 0 calc(var(--space-1) / 2); }
+  #method .method__head { display: grid; gap: 1rem; justify-items: start; margin-bottom: clamp(1rem, 4vh, 3rem); }
+  #method .method__lead { max-width: 32rem; }
+  #method .method__body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(2rem, 5vw, 5rem); }
+  #method .method__stage { grid-column: 2; grid-row: 1; position: sticky; top: 12vh; height: 76vh; align-self: start; }
+  #method .method__steps { grid-column: 1; grid-row: 1; }
+  #method .method__step { min-height: 76vh; display: grid; align-content: center; padding: 2rem 0; }
+  #method .method__card { display: grid; justify-items: start; gap: 1rem; }
+  #method .method__num { display: inline-flex; align-items: center; gap: 0.6rem; }
+  #method .method__num::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-6); }
+  #method .method__title { font-size: clamp(1.75rem, 2.6vw, 2.5rem); max-width: 14em; }
+  #method .method__text { max-width: 26rem; }
+  #method .method__frame { position: relative; height: 100%; border-radius: var(--radius-1); overflow: hidden; background: var(--color-7); }
+  #method .method__photo { position: absolute; inset: 0; margin: 0; clip-path: inset(0 0 0 0); }
+  #method .method__photo:nth-child(1) { z-index: 4; }
+  #method .method__photo:nth-child(2) { z-index: 3; }
+  #method .method__photo:nth-child(3) { z-index: 2; }
+  #method .method__photo:nth-child(4) { z-index: 1; }
+  #method .method__shift { position: absolute; inset: 0; }
+  #method .method__photo img { width: 100%; height: 100%; object-fit: cover; }
+  #method .method__chip { position: absolute; left: 1.25rem; bottom: 1.25rem; display: grid; justify-items: start; gap: 0.4rem; padding: 1rem 1.125rem; max-width: 19rem; }
+  #method .method__index { position: absolute; z-index: 5; top: 1.25rem; right: 1.25rem; display: grid; gap: 0.5rem; padding: 0.875rem 1.125rem; }
+  #method .method__index li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.8125rem; font-weight: 500; line-height: 1.2; }
+  #method .method__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-5); }
+  @media (max-width: 960px) {
+    #method .method__body { grid-template-columns: 100%; width: calc(100% - 2 * var(--space-3)); }
+    #method .method__stage { grid-area: 1 / 1; top: 0; height: 100svh; padding: var(--space-3) 0; }
+    #method .method__steps { grid-area: 1 / 1; position: relative; z-index: 1; }
+    #method .method__step { min-height: 100svh; padding: 0 0.75rem; }
+    #method .method__card { gap: 0.75rem; padding: 1.25rem; border-radius: var(--radius-1); color: var(--color-1); background: color-mix(in srgb, var(--color-7) 82%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+    #method .method__title { font-size: 1.625rem; }
+    #method .method__chip { left: 0.75rem; top: 24%; bottom: auto; right: 0.75rem; max-width: none; padding: 0.75rem 0.875rem; }
+    #method .method__index { left: 0.75rem; right: 0.75rem; top: 4.75rem; display: flex; justify-content: space-between; padding: 0.6rem 0.875rem; }
+    #method .method__label { display: none; }
+  }
+}
+</style>
+<style data-8b-part="section:included">
+@layer sections {
+  #included { padding: var(--space-1) 0; }
+  #included .included__inner { display: grid; justify-items: center; text-align: center; gap: 1.5rem; }
+  #included .included__title { max-width: 15em; }
+  #included .included__lead { max-width: 36rem; }
+  #included .included__ledger { width: min(100%, 48rem); margin: 1.5rem 0 0.5rem; text-align: left; }
+  #included .included__row { --rows-lit: 1; position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0.25rem 1.5rem; padding: 0.9rem 1rem 0.9rem 2.25rem; border-radius: 0.5rem; font-size: 0.9375rem; color: color-mix(in srgb, var(--color-2) calc(var(--rows-lit) * 100%), var(--color-9)); }
+  #included .included__row:nth-child(odd) { background: var(--color-4); }
+  #included .included__row::before { content: ""; position: absolute; left: 1rem; top: 1.3rem; width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--color-6); transform: scale(var(--rows-lit)); }
+  #included .included__row dt { font-weight: 500; }
+  #included .included__row dd { color: color-mix(in srgb, var(--color-3) calc(var(--rows-lit) * 100%), var(--color-9)); }
+  #included .included__note { max-width: 34rem; }
+  @media (max-width: 640px) {
+    #included .included__inner { text-align: left; justify-items: start; }
+    #included .included__row { grid-template-columns: 100%; }
+  }
+}
+</style>
+<style data-8b-part="section:advisers">
+@layer sections {
+  #advisers { padding: var(--space-1) 0; background: var(--color-2); color: var(--color-1); }
+  #advisers .advisers__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 1.5rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 7vh, 4.5rem); }
+  #advisers .advisers__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 1.25rem; }
+  #advisers .adviser__frame { aspect-ratio: 3 / 4; overflow: hidden; clip-path: inset(0 round var(--radius-1)); background: var(--color-7); }
+  #advisers .adviser__frame img { width: 100%; height: 100%; object-fit: cover; }
+  #advisers .adviser__text { display: grid; gap: 0.35rem; margin-top: 1.125rem; }
+  #advisers .adviser__role { color: var(--color-5); }
+  @media (max-width: 960px) {
+    #advisers .advisers__head { grid-template-columns: 100%; }
+    #advisers .advisers__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 0.875rem; }
+    #advisers .adviser__name { font-size: 1.125rem; }
+  }
+}
+</style>
+<style data-8b-part="section:stories">
+@layer sections {
+  #stories { padding: var(--space-1) 0; }
+  #stories .stories__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem 4rem; align-items: end; margin-bottom: clamp(3rem, 8vh, 5rem); }
+  #stories .stories__list { display: grid; gap: clamp(4rem, 12vh, 7.5rem); }
+  #stories .story { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  #stories .story:nth-child(even) .story__photo { order: 2; }
+  #stories .story__photo { margin: 0; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--radius-1); background: var(--color-7); }
+  #stories .story__photo img { width: 100%; height: 100%; object-fit: cover; }
+  #stories .story:nth-child(1) .story__photo img { object-position: 50% 25%; }
+  #stories .story__text { display: grid; gap: 1.25rem; justify-items: start; }
+  #stories .story__quote { margin: 0; }
+  #stories .story__result { display: inline-flex; align-items: center; gap: 0.6rem; padding-top: 1rem; border-top: 1px solid var(--color-9); }
+  #stories .story__result::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-6); }
+  @media (max-width: 960px) {
+    #stories .stories__head, #stories .story { grid-template-columns: 100%; }
+    #stories .story:nth-child(even) .story__photo { order: 0; }
+  }
+}
+</style>
+<style data-8b-part="section:switch">
+@layer sections {
+  #switch { padding: var(--space-1) 0; background: var(--color-5); color: var(--color-2); }
+  #switch .switch__track { display: grid; gap: clamp(2.5rem, 6vh, 4rem); width: min(100% - 2 * var(--space-2), 80rem); margin-inline: auto; }
+  #switch .switch__intro { display: grid; gap: 1.25rem; max-width: 36rem; }
+  #switch .switch__run { position: relative; }
+  #switch .switch__line { display: none; }
+  #switch .switch__panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+  #switch .switch__panel { display: grid; gap: 1rem; align-content: start; justify-items: start; }
+  #switch .switch__dot { width: 1rem; height: 1rem; border-radius: 50%; background: var(--color-2); outline: 0.375rem solid color-mix(in srgb, var(--color-1) 45%, transparent); }
+  #switch .switch__when { font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.05; }
+  #switch .switch__panel > .m-text { max-width: 24rem; }
+  #switch .switch__card { display: grid; gap: 0.25rem; padding: 1rem 1.125rem; margin-top: 0.25rem; }
+  @media (max-width: 960px) {
+    #switch .switch__panels { grid-template-columns: 100%; }
+  }
+}
+</style>
+<style data-8b-part="section:offer">
+@layer sections {
+  #offer { padding: var(--space-1) 0; }
+  #offer .offer__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  #offer .offer__frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-1); background: var(--color-7); }
+  #offer .offer__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+  #offer .offer__panel { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1.5rem; align-items: end; padding: 1.25rem 1.375rem; }
+  #offer .offer__panel > :not(svg) { grid-column: 1; }
+  #offer .offer__figure { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.05; letter-spacing: -0.03em; }
+  #offer .offer__old { white-space: nowrap; text-decoration-thickness: 1px; }
+  #offer .offer__chart { grid-column: 2; grid-row: 1 / 4; width: clamp(6rem, 12vw, 9rem); height: auto; overflow: visible; }
+  #offer .offer__chart polyline { fill: none; stroke: var(--color-5); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; vector-effect: non-scaling-stroke; }
+  #offer .offer__copy { display: grid; gap: 1.5rem; justify-items: start; }
+  #offer .offer__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  #offer .offer__amount { font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -0.04em; }
+  #offer .offer__checks { display: grid; gap: 0.75rem; }
+  #offer .offer__checks li { display: flex; align-items: center; gap: 0.75rem; }
+  #offer .offer__checks li::before { content: ""; flex: none; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: radial-gradient(circle, var(--color-1) 0 22%, var(--color-6) 26%); }
+  @media (max-width: 960px) {
+    #offer .offer__grid { grid-template-columns: 100%; }
+    #offer .offer__frame { aspect-ratio: 4 / 4.4; }
+    #offer .offer__panel { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; padding: 1rem; }
+  }
+}
+</style>
+<style data-8b-part="section:faq">
+@layer sections {
+  #faq { padding: var(--space-1) 0; background: var(--color-4); }
+  #faq .faq__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
+  #faq .faq__head { display: grid; gap: 1.25rem; position: sticky; top: 7rem; }
+  #faq .faq__item { --rows-lit: 1; border-top: 1px solid color-mix(in srgb, var(--color-2) calc(var(--rows-lit) * 18%), transparent); color: color-mix(in srgb, var(--color-2) calc(var(--rows-lit) * 100%), var(--color-9)); }
+  #faq .faq__item:last-child { border-bottom: 1px solid color-mix(in srgb, var(--color-2) 18%, transparent); }
+  #faq .faq__q { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.4rem 0; cursor: pointer; list-style: none; }
+  #faq .faq__q::-webkit-details-marker { display: none; }
+  #faq .faq__icon { position: relative; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--color-2) 30%, transparent); transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease; }
+  #faq .faq__icon::before, #faq .faq__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.75rem; height: 1.5px; margin: -0.75px 0 0 -0.375rem; background: currentColor; }
+  #faq .faq__icon::after { transform: rotate(90deg); transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  #faq .faq__item[open] .faq__icon::after { transform: rotate(0deg); }
+  @media (hover: hover) { #faq .faq__q:hover .faq__icon { border-color: var(--color-6); transform: rotate(90deg); } }
+  #faq .faq__a { max-width: 40rem; padding: 0 3.5rem 1.6rem 0; }
+  @media (max-width: 960px) {
+    #faq .faq__grid { grid-template-columns: 100%; }
+    #faq .faq__head { position: static; }
+    #faq .faq__a { padding-right: 0; }
+  }
+}
+</style>
+<style data-8b-part="section:contact">
+@layer sections {
+  #contact { padding: var(--space-1) 0; background: var(--color-7); color: var(--color-1); }
+  #contact .contact__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem clamp(2rem, 5vw, 5rem); align-items: start; }
+  #contact .contact__visual { grid-column: 2; grid-row: 1 / 3; position: sticky; top: 10vh; height: 80vh; min-height: 30rem; overflow: hidden; isolation: isolate; border-radius: var(--radius-1); background: var(--color-7); }
+  #contact .contact__disc { --contact-disc: min(62vh, 36rem); position: absolute; width: var(--contact-disc); height: var(--contact-disc); left: calc(50% - var(--contact-disc) / 2); top: calc(42% - var(--contact-disc) / 2); }
+  #contact .contact__glow { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle closest-side, var(--color-10), var(--color-5) 34%, var(--color-6) 64%, color-mix(in srgb, var(--color-6) 30%, transparent) 82%, transparent); }
+  #contact .contact__photo { position: absolute; inset: 0; mix-blend-mode: multiply; }
+  #contact .contact__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; filter: grayscale(1) contrast(1.35) brightness(1.06); }
+  #contact .contact__copy { grid-column: 1; display: grid; gap: 1.5rem; }
+  #contact .contact__title { max-width: 11em; }
+  #contact .contact__details { display: grid; gap: 1rem; margin-top: 0.5rem; }
+  #contact .contact__details div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--color-1) 16%, transparent); }
+  #contact .contact__form { grid-column: 1; display: grid; gap: 1rem; padding: clamp(1.25rem, 3vw, 2rem); }
+  #contact .contact__field { display: grid; gap: 0.4rem; }
+  #contact .contact__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+  #contact .contact__form .m-btn { justify-self: start; margin-top: 0.5rem; }
+  #contact .contact__form .m-btn:disabled { opacity: 0.6; cursor: progress; }
+  #contact textarea.m-field { min-height: 6rem; resize: vertical; }
+  #contact code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875em; overflow-wrap: anywhere; }
+  #contact .contact__status { color: var(--color-2); }
+  #contact .contact__offers { display: grid; gap: 0.5rem; font-size: 0.9375rem; }
+  #contact .contact__offers[hidden] { display: none; }
+  #contact .contact__offers li { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.6rem 0.875rem; border-radius: 0.5rem; background: var(--color-4); }
+  #contact .contact__offers li::before { content: ""; flex: none; width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--color-6); transform: translateY(-0.1em); }
+  @media (max-width: 960px) {
+    #contact .contact__grid { grid-template-columns: 100%; }
+    #contact .contact__visual { grid-column: 1; grid-row: auto; position: relative; top: auto; height: auto; min-height: 0; aspect-ratio: 4 / 3.4; }
+    #contact .contact__disc { --contact-disc: 82vw; }
+    #contact .contact__pair { grid-template-columns: 100%; }
+  }
+  @media (max-width: 389px) {
+    #contact .contact__details dd { overflow-wrap: anywhere; }
+  }
+}
+</style>
+<style data-8b-part="section:footer">
+@layer sections {
+  #footer { padding: 0 var(--space-3) var(--space-3); background: var(--color-7); }
+  #footer .footer__card { padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem) 2rem; display: grid; gap: clamp(2.5rem, 6vh, 4rem); box-shadow: none; }
+  #footer .footer__top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr); gap: 2.5rem; }
+  #footer .footer__brand { display: grid; gap: 1.25rem; justify-items: start; align-content: start; }
+  #footer .footer__logo { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 2rem; font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+  #footer .footer__mark { width: 1.125rem; height: 1.125rem; border-radius: 50%; background: radial-gradient(circle closest-side, var(--color-10), var(--color-5) 45%, var(--color-6)); }
+  #footer .footer__col { display: grid; gap: 1rem; align-content: start; }
+  #footer .footer__col ul { display: grid; gap: 0.7rem; font-size: 0.9375rem; }
+  #footer .footer__col a { justify-self: start; }
+  #footer .footer__legal { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 1rem 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-9); }
+  #footer .footer__legal p:last-child { text-align: right; }
+  @media (max-width: 960px) {
+    #footer .footer__top, #footer .footer__legal { grid-template-columns: 100%; }
+    #footer .footer__legal p:last-child { text-align: left; }
+  }
+}
+</style>
+<style data-8b-part="motion">
+@layer scenes {
+[data-8b-live] { --ease-expo-out: linear(0, 0.1587, 0.2915, 0.403, 0.4969, 0.576, 0.6429, 0.6996, 0.7476, 0.7883, 0.8229, 0.8523, 0.8772, 0.8983, 0.9162, 0.9312, 0.9438, 0.9544, 0.9632, 0.9705, 0.9766, 0.9815, 0.9855, 0.9887, 0.9913, 0.9933, 0.9949, 0.9962, 0.9971, 0.9979, 0.9984, 0.9989, 0.9992, 0.9994, 0.9996, 0.9997, 0.9998, 0.9999, 0.9999, 1, 1); }
+[data-8b-live] [data-8b-motion~="rise"] .line__in { animation-name: motion-rise-line-in-translate; animation-duration: 1s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-live] [data-8b-motion~="rise"].is-in .line__in { animation-play-state: running; }
+[data-8b-live] [data-8b-motion~="lightRows"][data-8b-items=":scope > div"] > div, [data-8b-live] [data-8b-motion~="lightRows"][data-8b-items=":scope > details"] > details { animation-name: motion-lightrows-scope-div-div---rows-lit; animation-duration: 0.6s; animation-delay: calc(0s + 0.08s * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+[data-8b-live] [data-8b-motion~="lightRows"][data-8b-items=":scope > div"] > div { animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-live] [data-8b-motion~="lightRows"][data-8b-items=":scope > div"].is-in > div { animation-play-state: running; }
+[data-8b-live] [data-8b-motion~="lightRows"][data-8b-items=":scope > details"] > details { animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-live] [data-8b-motion~="lightRows"][data-8b-items=":scope > details"].is-in > details { animation-play-state: running; }
+[data-8b-live] #stories .stories__list > li:nth-of-type(-n+3) > .story__photo { overflow-x: clip; overflow-y: clip; }
+[data-8b-live] [data-8b-motion~="brighten"] { view-timeline: --motion-brighten block; view-timeline-inset: 0; animation-name: motion-brighten-filter, motion-brighten-scale; animation-timeline: --motion-brighten; animation-range: cover 0% cover calc(50% - 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes motion-rise-line-in-translate { 0% { translate: 0px calc(108% + 0.1296em); } 100% { translate: 0px 0px; } }
+@keyframes motion-lightrows-scope-div-div---rows-lit { 0% { --rows-lit: 0; } 0.002% { --rows-lit: 0.0005; } 100% { --rows-lit: 1; } }
+@keyframes motion-brighten-filter { 0% { filter: brightness(0.42) saturate(0.6); } 100% { filter: brightness(1) saturate(1); } }
+@keyframes motion-brighten-scale { 0% { scale: 1.08; } 100% { scale: 1; } }
+}
+</style>
+<style data-8b-part="scene:opening">
+</style>
+<style data-8b-part="scene:market">
+@layer scenes {
+[data-8b-live] #market { timeline-scope: --market-t1; }
+[data-8b-live] #market .market__field { view-timeline: --market-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #market .market__lines > i:is(:nth-child(31), :nth-child(33)), [data-8b-live] #market .market__lines > i:is(:nth-child(30), :nth-child(34)), [data-8b-live] #market .market__lines > i:is(:nth-child(29), :nth-child(35)), [data-8b-live] #market .market__lines > i:is(:nth-child(28), :nth-child(36)), [data-8b-live] #market .market__lines > i:is(:nth-child(27), :nth-child(37)), [data-8b-live] #market .market__lines > i:is(:nth-child(26), :nth-child(38)), [data-8b-live] #market .market__lines > i:is(:nth-child(25), :nth-child(39)), [data-8b-live] #market .market__lines > i:is(:nth-child(24), :nth-child(40)), [data-8b-live] #market .market__lines > i:is(:nth-child(23), :nth-child(41)), [data-8b-live] #market .market__lines > i:is(:nth-child(22), :nth-child(42)), [data-8b-live] #market .market__lines > i:is(:nth-child(21), :nth-child(43)), [data-8b-live] #market .market__lines > i:is(:nth-child(20), :nth-child(44)), [data-8b-live] #market .market__lines > i:is(:nth-child(19), :nth-child(45)), [data-8b-live] #market .market__lines > i:is(:nth-child(18), :nth-child(46)), [data-8b-live] #market .market__lines > i:is(:nth-child(17), :nth-child(47)), [data-8b-live] #market .market__lines > i:is(:nth-child(16), :nth-child(48)), [data-8b-live] #market .market__lines > i:is(:nth-child(15), :nth-child(49)), [data-8b-live] #market .market__lines > i:is(:nth-child(14), :nth-child(50)), [data-8b-live] #market .market__lines > i:is(:nth-child(13), :nth-child(51)), [data-8b-live] #market .market__lines > i:is(:nth-child(12), :nth-child(52)), [data-8b-live] #market .market__lines > i:is(:nth-child(11), :nth-child(53)), [data-8b-live] #market .market__lines > i:is(:nth-child(10), :nth-child(54)), [data-8b-live] #market .market__lines > i:is(:nth-child(9), :nth-child(55)), [data-8b-live] #market .market__lines > i:is(:nth-child(8), :nth-child(56)), [data-8b-live] #market .market__lines > i:is(:nth-child(7), :nth-child(57)), [data-8b-live] #market .market__lines > i:is(:nth-child(6), :nth-child(58)), [data-8b-live] #market .market__lines > i:is(:nth-child(5), :nth-child(59)), [data-8b-live] #market .market__lines > i:is(:nth-child(4), :nth-child(60)), [data-8b-live] #market .market__lines > i:is(:nth-child(3), :nth-child(61)), [data-8b-live] #market .market__lines > i:is(:nth-child(2), :nth-child(62)), [data-8b-live] #market .market__lines > i:is(:nth-child(1), :nth-child(63)), [data-8b-live] #market .market__lines > i:is(:nth-child(64), :nth-child(65), :nth-child(66), :nth-child(67), :nth-child(68), :nth-child(69), :nth-child(70), :nth-child(71), :nth-child(72), :nth-child(73), :nth-child(74), :nth-child(75), :nth-child(76), :nth-child(77), :nth-child(78), :nth-child(79), :nth-child(80), :nth-child(81), :nth-child(82), :nth-child(83), :nth-child(84), :nth-child(85), :nth-child(86), :nth-child(87), :nth-child(88), :nth-child(89), :nth-child(90), :nth-child(91), :nth-child(92), :nth-child(93), :nth-child(94)) { animation-name: market-div-market-lines-i-market-line-scale, market-div-market-lines-i-market-line-backgroundcolor; animation-timeline: --market-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+[data-8b-live] #market .market__lines > i:is(:nth-child(31), :nth-child(33)) { animation-range: cover calc(1.129% + 11.4129vh) cover calc(31.129% - 4.1871vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(30), :nth-child(34)) { animation-range: cover calc(2.2581% + 10.8258vh) cover calc(32.2581% - 4.7742vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(29), :nth-child(35)) { animation-range: cover calc(3.3871% + 10.2387vh) cover calc(33.3871% - 5.3613vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(28), :nth-child(36)) { animation-range: cover calc(4.5161% + 9.6516vh) cover calc(34.5161% - 5.9484vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(27), :nth-child(37)) { animation-range: cover calc(5.6452% + 9.0645vh) cover calc(35.6452% - 6.5355vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(26), :nth-child(38)) { animation-range: cover calc(6.7742% + 8.4774vh) cover calc(36.7742% - 7.1226vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(25), :nth-child(39)) { animation-range: cover calc(7.9032% + 7.8903vh) cover calc(37.9032% - 7.7097vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(24), :nth-child(40)) { animation-range: cover calc(9.0323% + 7.3032vh) cover calc(39.0323% - 8.2968vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(23), :nth-child(41)) { animation-range: cover calc(10.1613% + 6.7161vh) cover calc(40.1613% - 8.8839vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(22), :nth-child(42)) { animation-range: cover calc(11.2903% + 6.129vh) cover calc(41.2903% - 9.471vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(21), :nth-child(43)) { animation-range: cover calc(12.4193% + 5.542vh) cover calc(42.4194% - 10.0581vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(20), :nth-child(44)) { animation-range: cover calc(13.5484% + 4.9548vh) cover calc(43.5484% - 10.6452vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(19), :nth-child(45)) { animation-range: cover calc(14.6774% + 4.3678vh) cover calc(44.6774% - 11.2322vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(18), :nth-child(46)) { animation-range: cover calc(15.8064% + 3.7807vh) cover calc(45.8064% - 11.8193vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(17), :nth-child(47)) { animation-range: cover calc(16.9355% + 3.1935vh) cover calc(46.9355% - 12.4065vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(16), :nth-child(48)) { animation-range: cover calc(18.0645% + 2.6065vh) cover calc(48.0645% - 12.9935vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(15), :nth-child(49)) { animation-range: cover calc(19.1936% + 2.0193vh) cover calc(49.1935% - 13.5806vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(14), :nth-child(50)) { animation-range: cover calc(20.3226% + 1.4322vh) cover calc(50.3226% - 14.1678vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(13), :nth-child(51)) { animation-range: cover calc(21.4516% + 0.8452vh) cover calc(51.4516% - 14.7548vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(12), :nth-child(52)) { animation-range: cover calc(22.5806% + 0.2581vh) cover calc(52.5806% - 15.3419vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(11), :nth-child(53)) { animation-range: cover calc(23.7097% - 0.329vh) cover calc(53.7097% - 15.929vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(10), :nth-child(54)) { animation-range: cover calc(24.8387% - 0.9161vh) cover calc(54.8387% - 16.5161vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(9), :nth-child(55)) { animation-range: cover calc(25.9677% - 1.5032vh) cover calc(55.9677% - 17.1032vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(8), :nth-child(56)) { animation-range: cover calc(27.0968% - 2.0903vh) cover calc(57.0968% - 17.6903vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(7), :nth-child(57)) { animation-range: cover calc(28.2258% - 2.6774vh) cover calc(58.2258% - 18.2774vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(6), :nth-child(58)) { animation-range: cover calc(29.3548% - 3.2645vh) cover calc(59.3548% - 18.8645vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(5), :nth-child(59)) { animation-range: cover calc(30.4839% - 3.8516vh) cover calc(60.4839% - 19.4516vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(4), :nth-child(60)) { animation-range: cover calc(31.6129% - 4.4387vh) cover calc(61.6129% - 20.0387vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(3), :nth-child(61)) { animation-range: cover calc(32.7419% - 5.0258vh) cover calc(62.7419% - 20.6258vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(2), :nth-child(62)) { animation-range: cover calc(33.871% - 5.6129vh) cover calc(63.871% - 21.2129vh); }
+[data-8b-live] #market .market__lines > i:is(:nth-child(1), :nth-child(63)) { animation-range: cover calc(35% - 6.2vh) cover calc(65% - 21.8vh); }
+[data-8b-live] #market .market__lines > i:nth-child(64) { animation-range: cover calc(36.129% - 6.7871vh) cover calc(66.129% - 22.3871vh); }
+[data-8b-live] #market .market__lines > i:nth-child(65) { animation-range: cover calc(37.2581% - 7.3742vh) cover calc(67.2581% - 22.9742vh); }
+[data-8b-live] #market .market__lines > i:nth-child(66) { animation-range: cover calc(38.3871% - 7.9613vh) cover calc(68.3871% - 23.5613vh); }
+[data-8b-live] #market .market__lines > i:nth-child(67) { animation-range: cover calc(39.5161% - 8.5484vh) cover calc(69.5161% - 24.1484vh); }
+[data-8b-live] #market .market__lines > i:nth-child(68) { animation-range: cover calc(40.6452% - 9.1355vh) cover calc(70.6452% - 24.7355vh); }
+[data-8b-live] #market .market__lines > i:nth-child(69) { animation-range: cover calc(41.7742% - 9.7226vh) cover calc(71.7742% - 25.3226vh); }
+[data-8b-live] #market .market__lines > i:nth-child(70) { animation-range: cover calc(42.9032% - 10.3097vh) cover calc(72.9032% - 25.9097vh); }
+[data-8b-live] #market .market__lines > i:nth-child(71) { animation-range: cover calc(44.0323% - 10.8968vh) cover calc(74.0323% - 26.4968vh); }
+[data-8b-live] #market .market__lines > i:nth-child(72) { animation-range: cover calc(45.1613% - 11.4839vh) cover calc(75.1613% - 27.0839vh); }
+[data-8b-live] #market .market__lines > i:nth-child(73) { animation-range: cover calc(46.2903% - 12.071vh) cover calc(76.2903% - 27.671vh); }
+[data-8b-live] #market .market__lines > i:nth-child(74) { animation-range: cover calc(47.4193% - 12.658vh) cover calc(77.4193% - 28.258vh); }
+[data-8b-live] #market .market__lines > i:nth-child(75) { animation-range: cover calc(48.5484% - 13.2452vh) cover calc(78.5484% - 28.8452vh); }
+[data-8b-live] #market .market__lines > i:nth-child(76) { animation-range: cover calc(49.6774% - 13.8322vh) cover calc(79.6774% - 29.4322vh); }
+[data-8b-live] #market .market__lines > i:nth-child(77) { animation-range: cover calc(50.8065% - 14.4194vh) cover calc(80.8064% - 30.0193vh); }
+[data-8b-live] #market .market__lines > i:nth-child(78) { animation-range: cover calc(51.9355% - 15.0065vh) cover calc(81.9355% - 30.6065vh); }
+[data-8b-live] #market .market__lines > i:nth-child(79) { animation-range: cover calc(53.0645% - 15.5935vh) cover calc(83.0645% - 31.1935vh); }
+[data-8b-live] #market .market__lines > i:nth-child(80) { animation-range: cover calc(54.1936% - 16.1807vh) cover calc(84.1935% - 31.7806vh); }
+[data-8b-live] #market .market__lines > i:nth-child(81) { animation-range: cover calc(55.3226% - 16.7678vh) cover calc(85.3226% - 32.3678vh); }
+[data-8b-live] #market .market__lines > i:nth-child(82) { animation-range: cover calc(56.4516% - 17.3548vh) cover calc(86.4516% - 32.9548vh); }
+[data-8b-live] #market .market__lines > i:nth-child(83) { animation-range: cover calc(57.5806% - 17.9419vh) cover calc(87.5806% - 33.5419vh); }
+[data-8b-live] #market .market__lines > i:nth-child(84) { animation-range: cover calc(58.7097% - 18.529vh) cover calc(88.7097% - 34.129vh); }
+[data-8b-live] #market .market__lines > i:nth-child(85) { animation-range: cover calc(59.8387% - 19.1161vh) cover calc(89.8387% - 34.7161vh); }
+[data-8b-live] #market .market__lines > i:nth-child(86) { animation-range: cover calc(60.9677% - 19.7032vh) cover calc(90.9677% - 35.3032vh); }
+[data-8b-live] #market .market__lines > i:nth-child(87) { animation-range: cover calc(62.0968% - 20.2903vh) cover calc(92.0968% - 35.8903vh); }
+[data-8b-live] #market .market__lines > i:nth-child(88) { animation-range: cover calc(63.2258% - 20.8774vh) cover calc(93.2258% - 36.4774vh); }
+[data-8b-live] #market .market__lines > i:nth-child(89) { animation-range: cover calc(64.3548% - 21.4645vh) cover calc(94.3548% - 37.0645vh); }
+[data-8b-live] #market .market__lines > i:nth-child(90) { animation-range: cover calc(65.4839% - 22.0516vh) cover calc(95.4839% - 37.6516vh); }
+[data-8b-live] #market .market__lines > i:nth-child(91) { animation-range: cover calc(66.6129% - 22.6387vh) cover calc(96.6129% - 38.2387vh); }
+[data-8b-live] #market .market__lines > i:nth-child(92) { animation-range: cover calc(67.7419% - 23.2258vh) cover calc(97.7419% - 38.8258vh); }
+[data-8b-live] #market .market__lines > i:nth-child(93) { animation-range: cover calc(68.871% - 23.8129vh) cover calc(98.871% - 39.4129vh); }
+[data-8b-live] #market .market__lines > i:nth-child(94) { animation-range: cover calc(70% - 24.4vh) cover calc(100% - 40vh); }
+@keyframes market-div-market-lines-i-market-line-scale { 0% { scale: 1 0.2; } 100% { scale: 1; } }
+@keyframes market-div-market-lines-i-market-line-backgroundcolor { 0% { background-color: var(--color-9); } 100% { background-color: var(--color-6); } }
+}
+</style>
+<style data-8b-part="scene:method">
+@layer scenes {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-8b-live] #method .method__photo { z-index: auto; }
+  }
+}
+@layer scenes {
+[data-8b-live] #method { timeline-scope: --method-t1, --method-t2, --method-t3; }
+[data-8b-live] #method .method__steps > li:nth-of-type(2) { view-timeline: --method-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #method .method__steps > li:nth-of-type(3) { view-timeline: --method-t2 block; view-timeline-inset: 0; }
+[data-8b-live] #method .method__steps > li:nth-of-type(4) { view-timeline: --method-t3 block; view-timeline-inset: 0; }
+[data-8b-live] #method .method__frame > figure:nth-of-type(2) { animation-name: method-figure-method-photo-clippath; animation-timeline: --method-t1; animation-range: cover 15vh cover 70vh; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; }
+[data-8b-live] #method .method__frame > figure:nth-of-type(2) > .method__shift > img { animation-name: method-div-method-shift-img-scale; animation-timeline: --method-t1; animation-range: cover 15vh cover 70vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #method .method__frame > figure:nth-of-type(1) > .method__shift { animation-name: method-div-method-shift-translate, method-div-method-shift-filter; animation-timeline: --method-t1; animation-range: cover 15vh cover 70vh; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; transform: none; }
+[data-8b-live] #method .method__index > li:nth-of-type(2) > .method__dot { animation-name: method-span-method-dot-scale, method-span-method-dot-opacity; animation-timeline: --method-t1, --method-t2; animation-range: cover 45.25vh cover 61.75vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #method .method__index > li:nth-of-type(1) > .method__dot { animation-name: method-span-method-dot-opacity; animation-timeline: --method-t1; animation-range: cover 45.25vh cover 61.75vh; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #method .method__frame > figure:nth-of-type(3) { animation-name: method-figure-method-photo-clippath; animation-timeline: --method-t2; animation-range: cover 15vh cover 70vh; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; }
+[data-8b-live] #method .method__frame > figure:nth-of-type(3) > .method__shift > img { animation-name: method-div-method-shift-img-scale; animation-timeline: --method-t2; animation-range: cover 15vh cover 70vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #method .method__frame > figure:nth-of-type(2) > .method__shift { animation-name: method-div-method-shift-translate, method-div-method-shift-filter; animation-timeline: --method-t2; animation-range: cover 15vh cover 70vh; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; transform: none; }
+[data-8b-live] #method .method__index > li:nth-of-type(3) > .method__dot { animation-name: method-span-method-dot-scale, method-span-method-dot-opacity; animation-timeline: --method-t2, --method-t3; animation-range: cover 45.25vh cover 61.75vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #method .method__frame > figure:nth-of-type(4) { animation-name: method-figure-method-photo-clippath; animation-timeline: --method-t3; animation-range: cover 15vh cover 70vh; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; }
+[data-8b-live] #method .method__frame > figure:nth-of-type(4) > .method__shift > img { animation-name: method-div-method-shift-img-scale; animation-timeline: --method-t3; animation-range: cover 15vh cover 70vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #method .method__frame > figure:nth-of-type(3) > .method__shift { animation-name: method-div-method-shift-translate, method-div-method-shift-filter; animation-timeline: --method-t3; animation-range: cover 15vh cover 70vh; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; transform: none; }
+[data-8b-live] #method .method__index > li:nth-of-type(4) > .method__dot { animation-name: method-span-method-dot-scale; animation-timeline: --method-t3; animation-range: cover 45.25vh cover 61.75vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes method-figure-method-photo-clippath { 0% { clip-path: inset(100% 0% 0%); } 100% { clip-path: inset(0%); } }
+@keyframes method-div-method-shift-img-scale { 0% { scale: 1.18; } 100% { scale: 1; } }
+@keyframes method-div-method-shift-translate { 0% { translate: 0px 0px; } 100% { translate: 0px -12%; } }
+@keyframes method-div-method-shift-filter { 0% { filter: brightness(1); } 100% { filter: brightness(0.4); } }
+@keyframes method-span-method-dot-scale { 0% { scale: 0; } 100% { scale: 1; } }
+@keyframes method-span-method-dot-opacity { 0% { opacity: 1; } 100% { opacity: 0; } }
+}
+</style>
+<style data-8b-part="scene:advisers">
+@layer scenes {
+[data-8b-live] #advisers .advisers__list > li { view-timeline: --advisers-item block; view-timeline-inset: 0; }
+[data-8b-live] #advisers .advisers__list > li > .adviser__frame { animation-name: advisers-div-adviser-frame-clippath; animation-timeline: --advisers-item; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; }
+[data-8b-live] #advisers .advisers__list > li > .adviser__frame > img { animation-name: advisers-div-adviser-frame-img-filter, advisers-div-adviser-frame-img-scale; animation-timeline: --advisers-item; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #advisers .advisers__list > li > .adviser__text { animation-name: advisers-div-adviser-text-translate; animation-timeline: --advisers-item; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+@keyframes advisers-div-adviser-frame-clippath { 0% { clip-path: inset(0% 46% round 320px); } 100% { clip-path: inset(0% round 14px); } }
+@keyframes advisers-div-adviser-frame-img-filter { 0% { filter: brightness(0.3); } 100% { filter: brightness(1); } }
+@keyframes advisers-div-adviser-frame-img-scale { 0% { scale: 1.2; } 100% { scale: 1; } }
+@keyframes advisers-div-adviser-text-translate { 0% { translate: 0px 32px; } 100% { translate: 0px 0px; } }
+@media (min-width: 961px) {
+  [data-8b-live] #advisers .advisers__list > li > .adviser__frame, [data-8b-live] #advisers .advisers__list > li > .adviser__frame > img { animation-range: cover calc(4vh + 6vh * var(--i)) cover calc(39.2vh + 6vh * var(--i)); }
+  [data-8b-live] #advisers .advisers__list > li > .adviser__text { animation-range: cover calc(21.6vh + 6vh * var(--i)) cover calc(48vh + 6vh * var(--i)); }
+}
+@media (max-width: 960px) {
+  [data-8b-live] #advisers .advisers__list > li:nth-of-type(2n+1) > .adviser__frame { animation-range: cover 4vh cover 39.2vh; }
+  [data-8b-live] #advisers .advisers__list > li:nth-of-type(2n+2) > .adviser__frame { animation-range: cover 10vh cover 45.2vh; }
+  [data-8b-live] #advisers .advisers__list > li:nth-of-type(2n+1) > .adviser__frame > img { animation-range: cover 4vh cover 39.2vh; }
+  [data-8b-live] #advisers .advisers__list > li:nth-of-type(2n+2) > .adviser__frame > img { animation-range: cover 10vh cover 45.2vh; }
+  [data-8b-live] #advisers .advisers__list > li:nth-of-type(2n+1) > .adviser__text { animation-range: cover 21.6vh cover 48vh; }
+  [data-8b-live] #advisers .advisers__list > li:nth-of-type(2n+2) > .adviser__text { animation-range: cover 27.6vh cover 54vh; }
+}
+}
+</style>
+<style data-8b-part="scene:switch">
+@layer scenes {
+  [data-8b-live] #switch { height: calc(100svh + var(--switch-distance, 0px)); padding: 0; overflow: clip; view-timeline: --switch-run block; view-timeline-inset: 0; animation-name: switch-ground; animation-timeline: --switch-run; animation-range: contain 0% contain 100%; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; }
+  [data-8b-live] #switch .switch__track { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; gap: 0; width: max-content; margin: 0; padding-inline: var(--space-2); animation-name: switch-run; animation-timeline: --switch-run; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both; }
+  [data-8b-live] #switch .switch__intro { flex: none; width: min(34rem, 84vw); margin-right: 8vw; }
+  [data-8b-live] #switch .switch__line { display: block; position: absolute; left: 0; right: 4vw; top: 0.5rem; height: 2px; background: color-mix(in srgb, var(--color-2) 18%, transparent); }
+  [data-8b-live] #switch .switch__fill { position: absolute; inset: 0; background: var(--color-2); transform-origin: 0 50%; animation-name: switch-fill; animation-timeline: --switch-run; animation-range: contain 4% contain 96%; animation-timing-function: linear; animation-fill-mode: both; }
+  [data-8b-live] #switch .switch__panels { display: flex; gap: 0; }
+  [data-8b-live] #switch .switch__panel { position: relative; flex: none; width: min(31rem, 84vw); padding-right: 4vw; }
+  [data-8b-live] #switch .switch__dot { --switch-dot-at: calc(0.06 + 0.84 * var(--i) / max(var(--n) - 1, 1)); animation-name: switch-dot; animation-timeline: --switch-run; animation-range: contain calc(var(--switch-dot-at) * 100%) contain calc((var(--switch-dot-at) + 0.08) * 100%); animation-timing-function: linear(0, 0.1444, 0.278, 0.4011, 0.514, 0.6172, 0.711, 0.7958, 0.872, 0.9399, 1, 1.0526, 1.098, 1.1367, 1.169, 1.1953, 1.216, 1.2314, 1.242, 1.2481, 1.25, 1.2482, 1.243, 1.2348, 1.224, 1.2109, 1.196, 1.1796, 1.162, 1.1437, 1.125, 1.1063, 1.088, 1.0704, 1.054, 1.0391, 1.026, 1.0152, 1.007, 1.0018, 1); animation-fill-mode: both; }
+  @keyframes switch-ground { from { background-color: var(--color-1); } to { background-color: var(--color-5); } }
+  @keyframes switch-run { from { translate: 0 0; } to { translate: calc(-1 * var(--switch-distance, 0px)) 0; } }
+  @keyframes switch-fill { from { scale: 0 1; } to { scale: 1 1; } }
+  @keyframes switch-dot { from { scale: 0.45; } to { scale: 1; } }
+}
+</style>
+<style data-8b-part="scene:offer">
+@layer scenes {
+[data-8b-live] #offer .offer__frame { view-timeline: --offer-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #offer .offer__img { animation-name: offer-img-offer-img-scale; animation-timeline: --offer-t1; animation-range: cover 15vh cover calc(50% + 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #offer .offer__panel { animation-name: offer-div-offer-panel-translate; animation-timeline: --offer-t1; animation-range: cover calc(7.5% + 13.5vh) cover calc(32.5% + 8.5vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+[data-8b-live] #offer .offer__chart > polyline { animation-name: offer-svg-offer-chart-polyline-strokedashoffset; animation-timeline: --offer-t1; animation-range: cover calc(22.5% + 10.5vh) cover calc(45% + 6vh); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes offer-img-offer-img-scale { 0% { scale: 1.2; } 100% { scale: 1; } }
+@keyframes offer-div-offer-panel-translate { 0% { translate: 0px 140%; } 100% { translate: 0px 0px; } }
+@keyframes offer-svg-offer-chart-polyline-strokedashoffset { 0% { stroke-dashoffset: 1px; } 99.998% { stroke-dashoffset: 0.0002px; } 100% { stroke-dashoffset: 0px; } }
+}
+</style>
+<style data-8b-part="scene:contact">
+@layer scenes {
+[data-8b-live] #contact { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #contact .contact__disc, [data-8b-live] #contact .contact__photo { animation-timeline: --contact-t1; animation-range: cover 10vh cover 85vh; animation-fill-mode: both; transform: none; }
+[data-8b-live] #contact .contact__disc { animation-name: contact-div-contact-disc-translate, contact-div-contact-disc-scale; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+[data-8b-live] #contact .contact__photo { animation-name: contact-div-contact-photo-scale; animation-timing-function: linear; }
+@keyframes contact-div-contact-disc-translate { 0% { translate: 0px 70%; } 100% { translate: 0px 0px; } }
+@keyframes contact-div-contact-disc-scale { 0% { scale: 0.45; } 100% { scale: 1; } }
+@keyframes contact-div-contact-photo-scale { 0% { scale: 1.12; } 100% { scale: 1; } }
+}
+</style>
+<script data-8b-part="motion-gate">
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
+</script>
+</head>
+<body>
+<a class="visually-hidden" href="#main">Skip to content</a>
+<!-- navigation: four links, a wordmark with a round mark, a price-tracking link, a Try a search button and a Menu button; a menu overlay with five links -->
+<header id="navigation" class="nav" data-8b-section="navigation">
+  <div class="nav__bar">
+    <nav class="nav__links" aria-label="Main">
+      <a class="m-link" href="#method">How it works</a>
+      <a class="m-link" href="#advisers">Stack</a>
+      <a class="m-link" href="#stories">Examples</a>
+      <a class="m-link" href="#faq">FAQ</a>
+    </nav>
+    <a class="nav__logo" href="#opening" aria-label="Flight Agent, back to the top"><span class="nav__mark" aria-hidden="true"></span><span class="nav__word">flight agent</span></a>
+    <div class="nav__actions">
+      <a class="nav__tel m-link" href="#switch">Price tracking</a>
+      <a class="m-btn" href="#contact"><span class="m-btn__label">Try a search</span></a>
+      <button class="m-iconbtn nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="visually-hidden">Open menu</span><span class="m-iconbtn__icon" aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div id="menu" class="menu" hidden>
+    <div class="menu__top">
+      <span class="nav__logo"><span class="nav__mark" aria-hidden="true"></span><span class="nav__word">flight agent</span></span>
+      <button class="m-iconbtn menu__close" type="button"><span class="visually-hidden">Close menu</span><span class="m-iconbtn__icon" aria-hidden="true"></span></button>
+    </div>
+    <nav aria-label="Menu">
+      <ul class="menu__list" role="list">
+        <li><a class="m-link" href="#method">How it works</a></li>
+        <li><a class="m-link" href="#included">Tools</a></li>
+        <li><a class="m-link" href="#advisers">Stack</a></li>
+        <li><a class="m-link" href="#stories">Examples</a></li>
+        <li><a class="m-link" href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="menu__foot">
+      <a class="m-link" href="#switch">Price tracking</a>
+      <a class="m-btn" href="#contact"><span class="m-btn__label">Try a search</span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<!-- opening: a heading, a paragraph and two actions beside a card showing an example parsed trip query (animation: scene:opening) -->
+<section id="opening" class="opening" data-8b-section="opening" aria-labelledby="opening-title">
+
+
+  <div id="borrow" class="opening__second">
+    <div class="container opening__grid">
+      <div class="opening__copy">
+        <h1 id="opening-title" class="m-text-3">Describe the trip. The agent finds the flights.</h1>
+        <p class="m-text">Type it the way you'd say it. The agent turns your sentence into a structured search, fetches real offers from Duffel, ranks them, and keeps watching the price once you save the trip.</p>
+        <div class="opening__actions"><a class="m-btn" href="#contact"><span class="m-btn__label">Try a search</span></a><a class="m-link" href="#method">See how it works</a></div>
+      </div>
+      <article class="aip m-surface" aria-label="Example of a parsed trip query">
+        <div class="aip__head">
+          <span class="m-text-5">Parsed trip query</span>
+          <span class="m-badge"><span class="m-badge__icon" aria-hidden="true"></span><span class="m-badge__label">Ready</span></span>
+        </div>
+        <p class="m-text-6">From one sentence to a search</p>
+        <p class="aip__sum"><data value="PER-LHR">PER → LHR</data></p>
+        <dl class="aip__rows">
+          <div class="aip__row"><dt>Cabin</dt><dd>Business</dd></div>
+          <div class="aip__row"><dt>Departs</dt><dd>Late April, read as the 25th</dd></div>
+          <div class="aip__row"><dt>Returns</dt><dd>Two weeks later</dd></div>
+          <div class="aip__row"><dt>Passengers</dt><dd>1 adult</dd></div>
+          <div class="aip__row"><dt>Tools called</dt><dd>resolve_airport · search_flights</dd></div>
+        </dl>
+        <p class="m-text-6">Parsed from: “business class from Perth to London in late April for 2 weeks”.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- market: a chart of 94 thin lines, one per offer, the best pick as one dark line, which light up and grow outward as you scroll, above the three ranking tags (animation: scene:market) -->
+<section id="market" class="market" data-8b-section="market" aria-labelledby="market-title">
+  <div class="container">
+    <div class="market__head">
+      <h2 id="market-title" class="m-text-3">An airline's site shows you its own flights. The agent ranks all of them.</h2>
+      <p class="m-text market__lead">Each line is one offer from an example search of <data class="market__count" value="94">94 offers</data>. Your hard limits, such as maximum stops and maximum price, filter the list first. The ranker scores what's left and puts one pick on top.</p>
+    </div>
+    <div class="market__chart" style="--market-count: 94; --market-bank: 31">
+      <div class="market__field" data-bank="31" aria-hidden="true"><div class="market__lines"></div></div>
+      <div class="market__labels">
+        <p class="market__label market__label--bank"><span class="m-text-5">Best pick</span><span class="m-text-6">Highest combined score</span></p>
+        <p class="market__label market__label--end"><span class="m-text-5">Every offer</span><span class="m-text-6">Filtered by your limits, then scored</span></p>
+      </div>
+    </div>
+    <ul class="market__kinds" role="list" data-8b-items=":scope > li">
+      <li><h3 class="m-text-4">Best</h3><p class="m-text-6">The top score: 60% price, 30% total flying time and 10% number of stops.</p></li>
+      <li><h3 class="m-text-4">Cheapest</h3><p class="m-text-6">The lowest total fare, tagged even when it isn't the overall best.</p></li>
+      <li><h3 class="m-text-4">Fastest</h3><p class="m-text-6">The shortest total duration across every leg of the trip.</p></li>
+    </ul>
+  </div>
+</section>
+<!-- method: the four agent steps at the left; a held photo frame at the right wipes from one photo to the next with status chips (animation: scene:method) -->
+<section id="method" class="method" data-8b-section="method" aria-labelledby="method-title">
+  <div class="container method__head">
+    <h2 id="method-title" class="m-text-3">How it works</h2>
+    <p class="m-text method__lead">A LangGraph state machine with four steps between your sentence and a ranked list of flights.</p>
+  </div>
+  <div class="container method__body">
+    <ol class="method__steps" role="list" data-8b-items=":scope > li" data-8b-fixed="4">
+      <li class="method__step">
+        <div class="method__card">
+          <p class="m-text-5 method__num">Step 01</p>
+          <h3 class="m-text-4 method__title">Say it the way you'd say it</h3>
+          <p class="m-text method__text">LiteLLM sends your request to Gemini first, then through any fallback models. If every model fails, a rule-based parser fills in the same trip schema.</p>
+        </div>
+      </li>
+      <li class="method__step">
+        <div class="method__card">
+          <p class="m-text-5 method__num">Step 02</p>
+          <h3 class="m-text-4 method__title">Nothing missing, nothing impossible</h3>
+          <p class="m-text method__text">The agent checks for an origin, a destination and a date, and catches past dates and returns before departure. If something is wrong, it asks you one clear question.</p>
+        </div>
+      </li>
+      <li class="method__step">
+        <div class="method__card">
+          <p class="m-text-5 method__num">Step 03</p>
+          <h3 class="m-text-4 method__title">Cities become airports</h3>
+          <p class="m-text method__text">The resolve_airport tool turns place names into IATA codes using Duffel's place suggestions, or the offline mock provider when no token is set.</p>
+        </div>
+      </li>
+      <li class="method__step">
+        <div class="method__card">
+          <p class="m-text-5 method__num">Step 04</p>
+          <h3 class="m-text-4 method__title">Search, rank, reply</h3>
+          <p class="m-text method__text">The search_flights tool fetches the offers, your limits filter them and the ranker scores the rest. The reply lists every step and tool call in its trace.</p>
+        </div>
+      </li>
+    </ol>
+    <div class="method__stage">
+      <div class="method__frame">
+        <figure class="method__photo"><div class="method__shift">
+          <img src="https://images.unsplash.com/photo-1522199670076-2852f80289c3?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A laptop, a notebook and a pouch on a bed" width="1600" height="1067" loading="lazy">
+          <figcaption class="method__chip m-surface-2"><span class="m-badge"><span class="m-badge__icon" aria-hidden="true"></span><span class="m-badge__label">Parsed</span></span><span class="m-text-5">Trip query validated</span><span class="m-text-7">Gemini first, the rule parser as a backstop</span></figcaption>
+        </div></figure>
+        <figure class="method__photo"><div class="method__shift">
+          <img src="https://images.unsplash.com/photo-1504150558240-0b4fd8946624?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1320&amp;q=60" alt="A traveller with a suitcase watching a plane take off through a terminal window" width="1600" height="2000" loading="lazy">
+          <figcaption class="method__chip m-surface-2"><span class="m-badge"><span class="m-badge__icon" aria-hidden="true"></span><span class="m-badge__label">Checked</span></span><span class="m-text-5">Origin, destination and date</span><span class="m-text-7">Anything missing gets one question</span></figcaption>
+        </div></figure>
+        <figure class="method__photo"><div class="method__shift">
+          <img src="https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A plane at an airport gate under a dusk sky" width="1600" height="1067" loading="lazy">
+          <figcaption class="method__chip m-surface-2"><span class="m-badge"><span class="m-badge__icon" aria-hidden="true"></span><span class="m-badge__label">Resolved</span></span><span class="m-text-5">Perth becomes PER</span><span class="m-text-7">Through the resolve_airport tool</span></figcaption>
+        </div></figure>
+        <figure class="method__photo"><div class="method__shift">
+          <img src="https://images.unsplash.com/photo-1520437358207-323b43b50729?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A plane taking off at night with its landing lights on" width="1600" height="1067" loading="lazy">
+          <figcaption class="method__chip m-surface-2"><span class="m-badge"><span class="m-badge__icon" aria-hidden="true"></span><span class="m-badge__label">Ranked</span></span><span class="m-text-5">Best, cheapest and fastest tagged</span><span class="m-text-7">The top ten returned with a full trace</span></figcaption>
+        </div></figure>
+        <ol class="method__index m-surface-2" aria-hidden="true">
+          <li><span class="method__dot"></span>01<span class="method__label">&nbsp;Parse</span></li>
+          <li><span class="method__dot"></span>02<span class="method__label">&nbsp;Validate</span></li>
+          <li><span class="method__dot"></span>03<span class="method__label">&nbsp;Resolve</span></li>
+          <li><span class="method__dot"></span>04<span class="method__label">&nbsp;Search</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- included: a headline about the tool registry and a ledger of five tools and four ways to reach them -->
+<section id="included" class="included" data-8b-section="included" aria-labelledby="included-title">
+  <div class="container included__inner">
+    <h2 id="included-title" class="m-text-3 included__title" data-8b-motion="rise" data-8b-enter="87.8%" data-8b-split="lines">Five tools. One registry. Three ways in.</h2>
+    <p class="m-text included__lead">The agent never calls a flight provider directly. Every action goes through call_tool, and the same tool registry is available to the agent, over HTTP and over MCP.</p>
+    <dl class="included__ledger" data-8b-items=":scope > div" data-8b-motion="lightRows" data-8b-enter="82%">
+      <div class="included__row"><dt>resolve_airport</dt><dd>Turns a city or airport name into IATA codes</dd></div>
+      <div class="included__row"><dt>search_flights</dt><dd>Gets offers from Duffel, or from the mock provider when offline</dd></div>
+      <div class="included__row"><dt>save_trip</dt><dd>Stores a query together with the offer you picked</dd></div>
+      <div class="included__row"><dt>track_price</dt><dd>Starts a price tracker that runs on a schedule</dd></div>
+      <div class="included__row"><dt>get_price_history</dt><dd>Returns every check, with the lowest price seen</dd></div>
+      <div class="included__row"><dt>GET /api/tools</dt><dd>Lists the registry in MCP tools/list format</dd></div>
+      <div class="included__row"><dt>POST /api/tools/{name}</dt><dd>Calls any tool over HTTP</dd></div>
+      <div class="included__row"><dt>MCP stdio server</dt><dd>Adds all five tools to Claude Code with one command</dd></div>
+      <div class="included__row"><dt>/health/ready</dt><dd>Reports database, Redis and broker status</dd></div>
+    </dl>
+    <p class="m-text-6 included__note">Each tool takes a JSON-Schema input, so any MCP client can find it and call it.</p>
+    <a class="m-btn" href="#contact"><span class="m-btn__label">Try a search</span></a>
+  </div>
+</section>
+<!-- advisers: the four parts of the stack on a dark ground, each photo opening from a narrow pill to a full frame (animation: scene:advisers) -->
+<section id="advisers" class="advisers" data-8b-section="advisers" data-ground="dark" aria-labelledby="advisers-title">
+  <div class="container">
+    <div class="advisers__head">
+      <h2 id="advisers-title" class="m-text-3">Four moving parts, each with one job.</h2>
+      <p class="m-text-7">FastAPI in front, SQLAlchemy on SQLite or Turso underneath, and a Next.js 16 and Tailwind 4 interface on top.</p>
+    </div>
+    <ul class="advisers__list" role="list" data-8b-items=":scope > li">
+      <li class="adviser">
+        <div class="adviser__frame"><img src="https://images.unsplash.com/photo-1507812984078-917a274065be?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=340&amp;q=60" alt="A plane's wing seen through a cabin window at sunset" width="1600" height="2000" loading="lazy"></div>
+        <div class="adviser__text"><h3 class="m-text-4 adviser__name">LangGraph agent</h3><p class="m-text-5 adviser__role">The state machine</p><p class="m-text-7">Saves each conversation by thread, so “from Melbourne” changes the last search rather than starting over.</p></div>
+      </li>
+      <li class="adviser">
+        <div class="adviser__frame"><img src="https://images.unsplash.com/photo-1500835556837-99ac94a94552?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=340&amp;q=60" alt="A plane's wing above clouds lit by the setting sun" width="1600" height="2400" loading="lazy"></div>
+        <div class="adviser__text"><h3 class="m-text-4 adviser__name">LiteLLM router</h3><p class="m-text-5 adviser__role">Model fallback</p><p class="m-text-7">Tries Gemini, then any fallback model, then the rule parser. It runs even with no API keys.</p></div>
+      </li>
+      <li class="adviser">
+        <div class="adviser__frame"><img src="https://images.unsplash.com/photo-1531642765602-5cae8bbbf285?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=340&amp;q=60" alt="A plane seen from below against a clear blue sky" width="1600" height="2592" loading="lazy"></div>
+        <div class="adviser__text"><h3 class="m-text-4 adviser__name">Tool registry</h3><p class="m-text-5 adviser__role">MCP-style tools</p><p class="m-text-7">Five tools with JSON-Schema inputs, shared by the agent, the HTTP API and the MCP server.</p></div>
+      </li>
+      <li class="adviser">
+        <div class="adviser__frame"><img src="https://images.unsplash.com/photo-1540339832862-474599807836?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=340&amp;q=60" alt="The aisle of a passenger cabin with seated travellers" width="1600" height="2400" loading="lazy"></div>
+        <div class="adviser__text"><h3 class="m-text-4 adviser__name">Celery tracker</h3><p class="m-text-5 adviser__role">Scheduled price checks</p><p class="m-text-7">Beat queues price checks through RabbitMQ, and the worker retries provider errors with exponential backoff.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+<!-- stories: three example threads with a photo, the message as typed, what kind of turn it is, and what the agent did -->
+<section id="stories" class="stories" data-8b-section="stories" aria-labelledby="stories-title">
+  <div class="container">
+    <div class="stories__head">
+      <h2 id="stories-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="87.8%" data-8b-split="lines">Ask. Refine. Clarify.</h2>
+      <p class="m-text-6">Three example messages, typed the way people type, and what the agent did with each one.</p>
+    </div>
+    <ol class="stories__list" role="list" data-8b-items=":scope > li">
+      <li class="story">
+        <figure class="story__photo"><img src="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=720&amp;q=60" alt="A man waiting in an airport lounge with his feet on his suitcase as a plane takes off outside" width="1600" height="1067" loading="lazy" data-8b-motion="brighten"></figure>
+        <div class="story__text">
+          <blockquote class="story__quote"><p class="m-text-8">“business class from Perth to London in late April for 2 weeks”</p></blockquote>
+          <p class="m-text-5">A new search</p>
+          <p class="m-text-6 story__result">Resolved Perth to PER and London to LHR, then returned ranked offers</p>
+        </div>
+      </li>
+      <li class="story">
+        <figure class="story__photo"><img src="https://images.unsplash.com/photo-1483450388369-9ed95738483c?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=720&amp;q=60" alt="Passengers seated in a plane cabin, seen from the aisle" width="1600" height="1067" loading="lazy" data-8b-motion="brighten"></figure>
+        <div class="story__text">
+          <blockquote class="story__quote"><p class="m-text-8">“from Melbourne”</p></blockquote>
+          <p class="m-text-5">A follow-up in the same thread</p>
+          <p class="m-text-6 story__result">Kept the cabin and the dates, and changed only the origin</p>
+        </div>
+      </li>
+      <li class="story">
+        <figure class="story__photo"><img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=720&amp;q=60" alt="A plane's wing seen through a window as the sun sets" width="1600" height="901" loading="lazy" data-8b-motion="brighten"></figure>
+        <div class="story__text">
+          <blockquote class="story__quote"><p class="m-text-8">“to Tokyo next Friday”</p></blockquote>
+          <p class="m-text-5">Missing information</p>
+          <p class="m-text-6 story__result">Asked one question back: “Where are you flying from?”</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+<!-- switch: a held section where a price-tracking timeline of four panels runs sideways while the ground warms from white to amber (animation: scene:switch) -->
+<section id="switch" class="switch" data-8b-section="switch" aria-labelledby="switch-title">
+  <div class="switch__track">
+    <div class="switch__intro">
+      <h2 id="switch-title" class="m-text-3">Save the trip. The worker keeps checking.</h2>
+      <p class="m-text">Any search can become a price tracker. Celery beat looks for trackers that are due and queues one price check for each, so a price drop comes to you instead of you hunting for it.</p>
+    </div>
+    <div class="switch__run">
+      <div class="switch__line" aria-hidden="true"><span class="switch__fill"></span></div>
+      <ol class="switch__panels" role="list" data-8b-items=":scope > li">
+        <li class="switch__panel">
+          <span class="switch__dot" aria-hidden="true"></span>
+          <h3 class="m-text-4 switch__when">Day one</h3>
+          <p class="m-text">You create a tracker, with a target price if you want one. Its first check is queued right away, or runs inline if the broker is down.</p>
+          <p class="switch__card m-surface"><span class="m-text-5">First check queued</span><span class="m-text-6">Then every six hours by default</span></p>
+        </li>
+        <li class="switch__panel">
+          <span class="switch__dot" aria-hidden="true"></span>
+          <h3 class="m-text-4 switch__when">Every scan</h3>
+          <p class="m-text">Beat runs scan_due_trackers every five minutes and sends out one check_price task for each tracker that's due.</p>
+          <p class="switch__card m-surface"><span class="m-text-5">Late acks and backoff retries</span><span class="m-text-6">A provider error doesn't lose the check</span></p>
+        </li>
+        <li class="switch__panel">
+          <span class="switch__dot" aria-hidden="true"></span>
+          <h3 class="m-text-4 switch__when">A 10% drop</h3>
+          <p class="m-text">If the cheapest offer falls 10% below the lowest price seen so far, the check raises an alert.</p>
+          <p class="switch__card m-surface"><span class="m-text-5">Alert: new low</span><span class="m-text-6">Compared with the lowest price seen</span></p>
+        </li>
+        <li class="switch__panel">
+          <span class="switch__dot" aria-hidden="true"></span>
+          <h3 class="m-text-4 switch__when">Target reached</h3>
+          <p class="m-text">When the price reaches your target, the worker logs a price alert, ready to be connected to email or push notifications.</p>
+          <p class="switch__card m-surface"><span class="m-text-5">Alert: target met</span><span class="m-text-6">Logged as PRICE ALERT by the worker</span></p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+<!-- offer: a photo with a glass panel showing how offers are scored, beside the runs-without-keys pitch (animation: scene:offer) -->
+<section id="offer" class="offer" data-8b-section="offer" aria-labelledby="offer-title">
+  <div class="container offer__grid">
+    <div class="offer__frame">
+      <img class="offer__img" src="https://images.unsplash.com/photo-1544016768-982d1554f0b9?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=730&amp;q=60" alt="A plane climbing after take-off against a pink evening sky" width="1600" height="901" loading="lazy">
+      <div class="offer__panel m-surface-2">
+        <p class="m-text-5">How each offer is scored</p>
+        <p class="offer__figure"><data value="60">60%</data> <span class="m-text-7">price</span></p>
+        <p class="m-text-7">Then <span class="offer__old">30% duration, 10% stops</span></p>
+        <svg class="offer__chart" viewBox="0 0 120 64" aria-hidden="true"><polyline points="2,8 30,12 58,26 88,40 118,56" pathLength="1"></polyline></svg>
+      </div>
+    </div>
+    <div class="offer__copy">
+      <h2 id="offer-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="87.8%" data-8b-split="lines">It runs before you add a single key.</h2>
+      <p class="m-text">Clone it and start it. With no Gemini key, the rule parser takes over. With no Duffel token, the mock provider builds offers from great-circle distances, with prices that change every hour so tracking has something to show.</p>
+      <p class="offer__price"><span class="offer__amount">0</span><span class="m-text-6">API keys needed to run it. Add Gemini and Duffel keys whenever you're ready.</span></p>
+      <ul class="offer__checks" role="list" data-8b-items=":scope > li">
+        <li>Search in plain English, with follow-ups</li>
+        <li>Real offers from Duffel's v2 API</li>
+        <li>Best, cheapest and fastest tags</li>
+        <li>Saved trips and scheduled price tracking</li>
+        <li>An MCP server for Claude Code</li>
+        <li>Tests that run offline in under 10 seconds</li>
+      </ul>
+      <a class="m-btn" href="#contact"><span class="m-btn__label">Run it locally</span></a>
+      <p class="m-text-6">Docker Compose starts the API, the worker, beat, RabbitMQ, Redis and the web interface together.</p>
+    </div>
+  </div>
+</section>
+<!-- faq: six questions and answers (native details) with a link to the API docs -->
+<section id="faq" class="faq" data-8b-section="faq" aria-labelledby="faq-title">
+  <div class="container faq__grid">
+    <div class="faq__head">
+      <h2 id="faq-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="87.8%" data-8b-split="lines">Questions before you clone it</h2>
+      <p class="m-text-6">Once it's running, the API docs are at <a class="m-link" href="http://localhost:8000/docs">localhost:8000/docs</a></p>
+    </div>
+    <div class="faq__list" data-8b-items=":scope > details" data-8b-motion="lightRows" data-8b-enter="82%">
+      <details class="faq__item"><summary class="faq__q"><span class="m-text-4">Do I need API keys to try it?</span><span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text faq__a">No. Without a Gemini key, a rule-based parser reads your request. Without a Duffel token, the mock provider generates realistic offers. Add GEMINI_API_KEY or DUFFEL_ACCESS_TOKEN to backend/.env and the app uses them automatically.</p></details>
+      <details class="faq__item"><summary class="faq__q"><span class="m-text-4">Are the prices real?</span><span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text faq__a">Not in the default setup. Duffel's test mode returns offers from “Duffel Airways” and from real airlines, but with synthetic prices, and the mock provider's prices are generated too. Treat both as demo data.</p></details>
+      <details class="faq__item"><summary class="faq__q"><span class="m-text-4">Can I book a flight?</span><span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text faq__a">Not yet. Booking is the next step, through Duffel's POST /air/orders with passenger details, using test mode for the demo.</p></details>
+      <details class="faq__item"><summary class="faq__q"><span class="m-text-4">Does it remember the conversation?</span><span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text faq__a">Yes, for each thread_id. Threads are kept in LangGraph's InMemorySaver, so they live inside a single API process. If you run several replicas, switch to the Redis checkpointer.</p></details>
+      <details class="faq__item"><summary class="faq__q"><span class="m-text-4">How do price alerts reach me?</span><span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text faq__a">For now, the worker only logs them as PRICE ALERT. The notification hook in tasks.check_price is where email or push delivery would go. There's no sign-in either: trips and trackers are shared by everyone using the app.</p></details>
+      <details class="faq__item"><summary class="faq__q"><span class="m-text-4">Can I use it from Claude Code?</span><span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text faq__a">Yes. From the repo root, run claude mcp add flight-agent -- "$PWD/backend/.venv/bin/python" -m app.mcp_server and all five tools appear in Claude Code.</p></details>
+    </div>
+  </div>
+</section>
+<!-- contact: a glowing disc behind a plane photo, the run commands and a form that sends a trip to the local agent API on a dark ground (animation: scene:contact) -->
+<section id="contact" class="contact" data-8b-section="contact" data-ground="dark" aria-labelledby="contact-title">
+  <div class="container contact__grid">
+    <div class="contact__visual">
+      <div class="contact__disc"><div class="contact__glow"></div></div>
+      <div class="contact__photo"><img src="https://images.unsplash.com/photo-1569154941061-e231b4725ef1?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1080&amp;q=60" alt="" width="1600" height="1067" loading="lazy"></div>
+    </div>
+    <div class="contact__copy">
+      <h2 id="contact-title" class="m-text-3 contact__title">Your next flight is one sentence away.</h2>
+      <p class="m-text">Start the stack on your own machine, then send the agent a trip from this form. It talks to your local API, and follow-ups stay in the same thread.</p>
+      <dl class="contact__details">
+        <div><dt class="m-text-7">Docker</dt><dd><code>docker compose up --build</code></dd></div>
+        <div><dt class="m-text-7">Interface</dt><dd><a class="m-link" href="http://localhost:3000">localhost:3000</a></dd></div>
+        <div><dt class="m-text-7">API</dt><dd><a class="m-link" href="http://localhost:8000/docs">localhost:8000/docs</a></dd></div>
+        <div><dt class="m-text-7">Tests</dt><dd><code>cd backend &amp;&amp; pytest -q</code></dd></div>
+      </dl>
+    </div>
+    <form class="contact__form m-surface-3" action="http://localhost:8000/api/chat" method="post">
+      <h3 class="m-text-4">Ask the agent</h3>
+      <div class="contact__field"><label class="m-text-5" for="agent-message">Describe your trip</label><textarea class="m-field" id="agent-message" name="message" rows="3" maxlength="2000" required placeholder="business class from Perth to London in late April for 2 weeks"></textarea></div>
+      <div class="contact__field"><label class="m-text-5" for="agent-api">Your API address</label><input class="m-field" id="agent-api" name="api" type="url" value="http://localhost:8000" required></div>
+      <button class="m-btn" type="submit"><span class="m-btn__label">Search flights</span></button>
+      <p class="m-text-6 contact__status" role="status" hidden></p>
+      <ul class="contact__offers" role="list" hidden></ul>
+      <p class="m-text-6">This page's address must be listed in CORS_ORIGINS in backend/.env (the default is http://localhost:3000).</p>
+    </form>
+  </div>
+</section>
+</main>
+<!-- footer: a white card on the near-black ground with the logo, a tagline, a button, two link columns and a demo-data note with the copyright -->
+<footer id="footer" class="footer" data-8b-section="footer">
+  <div class="footer__card m-surface-3">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo" href="#opening" aria-label="Flight Agent, back to the top"><span class="footer__mark" aria-hidden="true"></span><span>flight agent</span></a>
+        <p class="m-text-6">Describe a trip in plain English. Get ranked flight offers, saved trips and price tracking.</p>
+        <a class="m-btn" href="#contact"><span class="m-btn__label">Try a search</span></a>
+      </div>
+      <nav class="footer__col" aria-label="Footer">
+        <p class="m-text-5">Explore</p>
+        <ul role="list">
+          <li><a class="m-link" href="#method">How it works</a></li>
+          <li><a class="m-link" href="#included">Tools</a></li>
+          <li><a class="m-link" href="#advisers">Stack</a></li>
+          <li><a class="m-link" href="#stories">Examples</a></li>
+          <li><a class="m-link" href="#switch">Price tracking</a></li>
+          <li><a class="m-link" href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <p class="m-text-5">Run it</p>
+        <ul role="list">
+          <li><a class="m-link" href="http://localhost:3000">Interface on :3000</a></li>
+          <li><a class="m-link" href="http://localhost:8000/docs">API docs on :8000</a></li>
+          <li><a class="m-link" href="http://localhost:15672">RabbitMQ console on :15672</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p class="m-text-6">Flight Agent is a demo project. Offers from Duffel's test mode and from the mock provider use synthetic prices, and booking is not built yet. Don't rely on these prices to plan real travel.</p>
+      <p class="m-text-6">© 2026 Flight Agent · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a> · <a class="m-link" href="#faq">Known limits</a></p>
+    </div>
+  </div>
+</footer>
+<script data-8b-part="section-script:navigation">
+(() => {
+  const nav = document.getElementById('navigation');
+  const menu = document.getElementById('menu');
+  const openButton = nav.querySelector('.nav__menu');
+  const closeButton = menu.querySelector('.menu__close');
+  let last = window.scrollY, travel = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY, delta = y - last;
+    last = y;
+    if (y < 120) { nav.classList.remove('is-hidden'); travel = 0; return; }
+    if (delta === 0) return;
+    if (Math.sign(delta) !== Math.sign(travel)) travel = 0;
+    travel += delta;
+    if (travel > 40) nav.classList.add('is-hidden');
+    else if (travel < -40) nav.classList.remove('is-hidden');
+  }, { passive: true });
+  const setMenu = open => {
+    menu.hidden = !open;
+    openButton.setAttribute('aria-expanded', String(open));
+    if (open) { window.motionKit?.wheel?.stop(); closeButton.focus(); }
+    else { window.motionKit?.wheel?.start(); }
+  };
+  openButton.addEventListener('click', () => setMenu(true));
+  closeButton.addEventListener('click', () => { setMenu(false); openButton.focus(); });
+  menu.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) { setMenu(false); openButton.focus(); } });
+})();
+</script>
+<script data-8b-part="section-script:market">
+(() => {
+  const section = document.getElementById('market');
+  const field = section.querySelector('.market__field');
+  const holder = field.querySelector('.market__lines');
+  const count = Math.max(1, parseInt(section.querySelector('data.market__count').value, 10) || 1);
+  const bank = Math.min(count - 1, parseInt(field.dataset.bank, 10) || 0);
+  field.closest('.market__chart').style.setProperty('--market-count', count);
+  const lines = document.createDocumentFragment();
+  for (let index = 0; index < count; index += 1) {
+    const line = document.createElement('i');
+    line.className = index === bank ? 'market__line is-bank' : 'market__line';
+    lines.append(line);
+  }
+  holder.append(lines);
+  field.classList.add('has-lines');
+})();
+</script>
+<script data-8b-part="section-script:contact">
+(() => {
+  const form = document.querySelector('#contact .contact__form');
+  const status = form.querySelector('.contact__status');
+  const list = form.querySelector('.contact__offers');
+  const button = form.querySelector('button[type="submit"]');
+  const message = form.elements.message;
+  let thread = null;
+  const say = text => { status.hidden = false; status.textContent = text; };
+  const money = (amount, currency) => { try { return new Intl.NumberFormat(undefined, { style: 'currency', currency }).format(amount); } catch { return `${currency} ${amount}`; } };
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const api = form.elements.api.value.trim().replace(/\/+$/, '');
+    const text = message.value.trim();
+    if (!text) { message.focus(); return; }
+    button.disabled = true;
+    list.hidden = true;
+    list.replaceChildren();
+    say('Searching…');
+    try {
+      const response = await fetch(`${api}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text, thread_id: thread }) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      thread = data.thread_id || thread;
+      say(data.reply || 'The agent sent an empty reply.');
+      (data.offers || []).slice(0, 3).forEach(offer => {
+        const stops = Math.max(0, ...(offer.slices || []).map(slice => (slice.segments || []).length - 1));
+        const item = document.createElement('li');
+        item.textContent = [offer.owner, money(offer.total_amount, offer.currency), stops === 0 ? 'direct' : `${stops} stop${stops === 1 ? '' : 's'}`, ...(offer.tags || [])].join(' · ');
+        list.append(item);
+      });
+      list.hidden = !list.children.length;
+      message.value = '';
+      message.placeholder = 'Refine it, for example: from Melbourne';
+    } catch (error) {
+      say(`Couldn't reach the agent at ${api}. Start the backend, and check that this page's address is in CORS_ORIGINS.`);
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+
+<script data-8b-part="motion-kit">
+(() => {
+const live = document.documentElement.hasAttribute('data-8b-live');
+const measures = new Set();
+let queued = false;
+const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
+const remeasure = () => {
+if (queued) return;
+queued = true;
+requestAnimationFrame(() => { queued = false; measures.forEach(run); });
+};
+window.motionKit = {
+live,
+box(element) {
+if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
+let x = 0, y = 0, node = element;
+while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
+return { x, y, w: element.offsetWidth, h: element.offsetHeight };
+},
+set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
+measure(fn) { if (!live) return; measures.add(fn); run(fn); },
+scene(id, fn) {
+if (!live) return;
+try { fn(); } catch (error) {
+console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
+document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
+}
+}
+};
+if (!live) { window.motionReady = Promise.resolve(); return; }
+const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
+let items;
+try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
+items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
+});
+number();
+measures.add(number);
+new ResizeObserver(remeasure).observe(document.body);
+document.fonts.ready.then(remeasure);
+addEventListener('load', remeasure);
+window.motionReady = document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
+let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+const inner = (node, dy) => {
+for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
+if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
+}
+return false;
+};
+const step = now => {
+current += (target - current) * (1 - Math.exp(-5.3 * Math.min(0.05, (now - last) / 1000)));
+last = now;
+if (Math.abs(target - current) < 0.5) current = target;
+scrollTo({ top: current, behavior: 'instant' });
+if (current !== target) requestAnimationFrame(step); else running = false;
+};
+addEventListener('wheel', event => {
+if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+event.preventDefault();
+if (!running) target = current = scrollY;
+const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
+target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+}, { passive: false });
+kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live) return;
+const at = element => {
+const own = parseFloat(element.getAttribute('data-8b-enter'));
+return own >= 0 && own <= 100 ? own / 100 : 0.88;
+};
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
+let queued = false;
+const check = () => {
+queued = false;
+pending = pending.filter(item => {
+if (item.y > scrollY + innerHeight * item.at) return true;
+item.element.classList.add('is-in');
+return false;
+});
+};
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+addEventListener('scroll', queue, { passive: true });
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live) return;
+const sheet = new CSSStyleSheet();
+sheet.replaceSync('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+const sources = new WeakMap(), widths = new WeakMap();
+const graphemes = text => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(part => part.segment);
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const character of graphemes(piece)) { const c = span('c', character); c.style.setProperty('--i', index++); word.append(c); }
+} else {
+word.textContent = piece;
+if (mode === 'words') word.style.setProperty('--i', index++);
+}
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const at = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(at - top) > 2)) { lines.push([]); top = at; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => {
+const line = span('line'), inner = span('line__in');
+line.style.setProperty('--i', i);
+nodes[0].before(line);
+inner.append(...nodes);
+line.append(inner);
+});
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { try { split(element); } catch (error) { console.error('[motion-kit] split failed', error); } busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => {
+if (!entry.isIntersecting) return;
+near.unobserve(entry.target);
+pending.push(entry.target);
+drain();
+}), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+kit.measure(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => {
+if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); }
+}));
+})();
+(() => {
+if (!window.motionKit.live) return;
+const sheet = new CSSStyleSheet();
+sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+const seen = new Set(), loops = new Map();
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const scan = () => document.getAnimations().forEach(animation => {
+const element = animation.effect?.target;
+if (!element || loops.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
+const section = element.closest('section,header,footer') || element;
+loops.set(element, section);
+watch.observe(element);
+watch.observe(section);
+});
+scan();
+addEventListener('load', scan);
+document.addEventListener('animationstart', scan, true);
+})();
+</script>
+<script data-8b-part="scene-script:switch">
+motionKit.scene('switch', () => {
+  const section = document.getElementById('switch');
+  const track = section.querySelector('.switch__track');
+  motionKit.measure(() => motionKit.set(section, { '--switch-distance': Math.max(1, track.scrollWidth - innerWidth) + 'px' }));
+});
+</script>
+</body>
+</html>
