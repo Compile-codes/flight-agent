@@ -17,7 +17,8 @@ def test_chat_and_search(client):
     assert client.post("/api/search", json={"origin": "SYD"}).status_code == 422
 
 
-def test_trip_and_tracker_lifecycle(client):
+def test_trip_and_tracker_lifecycle(client, alice):
+    client.headers.update(alice)
     offer = client.post("/api/search", json=Q).json()[0]
     trip = client.post("/api/trips", json={"name": "Singapore", "query": Q, "offer": offer})
     assert trip.status_code == 201
@@ -31,7 +32,7 @@ def test_trip_and_tracker_lifecycle(client):
     assert snap["offer_count"] > 0
     assert len(client.get(f"/api/trackers/{tr['id']}/history").json()) == 2
 
-    assert client.patch(f"/api/trackers/{tr['id']}", params={"active": False}).json()["active"] is False
+    assert client.patch(f"/api/trackers/{tr['id']}", json={"active": False}).json()["active"] is False
     assert client.delete(f"/api/trackers/{tr['id']}").status_code == 204
     assert client.delete(f"/api/trips/{trip_id}").status_code == 204
     assert client.post("/api/trackers", json={"query": Q, "trip_id": 999}).status_code == 404

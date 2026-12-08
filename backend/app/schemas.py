@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 CabinClass = Literal["economy", "premium_economy", "business", "first"]
 
@@ -65,7 +65,7 @@ class Offer(BaseModel):
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
-    thread_id: str | None = None
+    thread_id: str | None = Field(None, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
 
 
 class ChatResponse(BaseModel):
@@ -118,3 +118,69 @@ class SnapshotOut(BaseModel):
     currency: str
     offer_count: int
     alert: bool
+
+
+class TrackerUpdate(BaseModel):
+    """Fields to change on a tracker. Send target_price: null to clear the target."""
+    active: bool | None = None
+    target_price: float | None = Field(None, gt=0)
+    interval_minutes: int | None = Field(None, ge=15, le=10080)
+
+
+# ---------- accounts ----------
+
+_EMAIL = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+
+
+class Credentials(BaseModel):
+    email: str = Field(max_length=254, pattern=_EMAIL)
+    password: str = Field(min_length=8, max_length=200)
+
+    @field_validator("email", mode="before")
+    @classmethod
+    def _normalise(cls, v: object) -> object:
+        return v.strip().lower() if isinstance(v, str) else v
+
+
+class UserOut(BaseModel):
+    id: int
+    email: str
+    is_admin: bool
+    is_active: bool
+    created_at: datetime
+
+
+class TokenOut(BaseModel):
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+    user: UserOut
+
+
+class AdminUserUpdate(BaseModel):
+    is_admin: bool | None = None
+    is_active: bool | None = None
+
+
+class RunOut(BaseModel):
+    id: int
+    thread_id: str
+    message: str
+    status: str
+    reply: str
+    query: TripQuery | None
+    offer_count: int
+    trace: list[str]
+    duration_ms: int
+    created_at: datetime
+    user_email: str | None = None
+
+
+class StatsOut(BaseModel):
+    users: int
+    admins: int
+    trips: int
+    trackers: int
+    active_trackers: int
+    runs: int
+    runs_last_24h: int
+    runs_with_offers: int

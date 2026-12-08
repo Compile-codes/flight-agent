@@ -8,6 +8,7 @@ import { IntentChips, type Intent } from "@/components/IntentChips";
 import { OfferCard } from "@/components/OfferCard";
 import { ThinkingStream, type Turn } from "@/components/ThinkingStream";
 import { BellIcon, FilterIcon } from "@/components/icons";
+import { session } from "@/lib/session";
 import { CABINS, api, dur, money, shortDate, stopsOf, totalMinutes, type Offer, type TripQuery } from "@/lib/api";
 
 type Sort = "best" | "cheapest" | "fastest";
@@ -155,8 +156,15 @@ export default function SearchPage() {
     setTimeout(() => promptRef.current?.focus(), 50);
   }
 
+  const needSignIn = (what: string) => {
+    if (session.get()) return false;
+    setAlertOpen(false);
+    setNotice(<><Link href="/login?next=/" className="font-medium underline underline-offset-4">Sign in</Link> to {what}. Each account keeps its own trips and alerts.</>);
+    return true;
+  };
+
   async function save(o: Offer) {
-    if (!query) return;
+    if (!query || needSignIn("save trips")) return;
     try {
       await api.saveTrip(`${query.origin} → ${query.destination}`, query, o);
       setSaved((s) => [...s, o.id]);
@@ -303,7 +311,7 @@ export default function SearchPage() {
                   </p>
                 </div>
                 <div className="relative">
-                  <button type="button" onClick={() => setAlertOpen((v) => !v)} aria-expanded={alertOpen}
+                  <button type="button" onClick={() => { if (!needSignIn("set price alerts")) setAlertOpen((v) => !v); }} aria-expanded={alertOpen}
                     className="flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-medium transition-colors hover:border-amber hover:text-cream">
                     <BellIcon /> Get price alerts
                   </button>

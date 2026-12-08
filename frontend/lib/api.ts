@@ -1,3 +1,5 @@
+import { session } from "./session";
+
 export const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 export type TripQuery = {
@@ -33,11 +35,26 @@ export type Tracker = {
 };
 export type Snapshot = { checked_at: string; min_price: number | null; currency: string; offer_count: number; alert: boolean };
 
+export type User = { id: number; email: string; is_admin: boolean; is_active: boolean; created_at: string };
+export type Session = { token: string; user: User };
+export type Run = {
+  id: number; thread_id: string; message: string; status: ChatResponse["status"]; reply: string;
+  query: TripQuery | null; offer_count: number; trace: string[]; duration_ms: number; created_at: string;
+  user_email: string | null;
+};
+export type Stats = {
+  users: number; admins: number; trips: number; trackers: number; active_trackers: number;
+  runs: number; runs_last_24h: number; runs_with_offers: number;
+};
+
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
+  const token = session.get()?.token;
   const res = await fetch(`${API}${path}`, {
     ...init,
-    headers: { "Content-Type": "application/json", ...init?.headers },
+    headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}), ...init?.headers },
   });
+  // A rejected token means the session ended (expired, or deactivated by an admin): sign out locally.
+  if (res.status === 401 && token) session.clear();
   if (!res.ok) {
     let detail = res.statusText;
     try { detail = (await res.json()).detail ?? detail; } catch {}
@@ -50,6 +67,17 @@ export type Place = { iata_code: string; name: string; city: string; type: strin
 type ToolResult<T> = { isError: boolean; content: T | string };
 
 export const api = {
+  register: (email: string, password: string) =>
+    req<{ access_token: string; user: User }>("/api/auth/register", { method: "POST", body: JSON.stringify({ email, password }) }),
+  login: (email: string, password: string) =>
+    req<{ access_token: string; user: User }>("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
+  me: () => req<User>("/api/auth/me"),
+  runs: () => req<Run[]>("/api/runs"),
+  adminStats: () => req<Stats>("/api/admin/stats"),
+  adminUsers: () => req<User[]>("/api/admin/users"),
+  adminRuns: () => req<Run[]>("/api/admin/runs"),
+  adminUpdateUser: (id: number, patch: { is_admin?: boolean; is_active?: boolean }) =>
+    req<User>(`/api/admin/users/${id}`, { method: "PATCH", body: JSON.stringify(patch) }),
   chat: (message: string, thread_id?: string) =>
     req<ChatResponse>("/api/chat", { method: "POST", body: JSON.stringify({ message, thread_id }) }),
   search: (query: TripQuery) =>
@@ -67,8 +95,8 @@ export const api = {
     req<Tracker>("/api/trackers", {
       method: "POST", body: JSON.stringify({ query, target_price: target_price || null, interval_minutes, trip_id }),
     }),
-  setActive: (id: number, active: boolean) =>
-    req<Tracker>(`/api/trackers/${id}?active=${active}`, { method: "PATCH" }),
+  updateTracker: (id: number, patch: { active?: boolean; target_price?: number | null; interval_minutes?: number }) =>
+    req<Tracker>(`/api/trackers/${id}`, { method: "PATCH", body: JSON.stringify(patch) }),
   deleteTracker: (id: number) => req<void>(`/api/trackers/${id}`, { method: "DELETE" }),
   checkNow: (id: number) => req<Snapshot>(`/api/trackers/${id}/check`, { method: "POST" }),
   history: (id: number) => req<Snapshot[]>(`/api/trackers/${id}/history`),

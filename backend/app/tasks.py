@@ -19,8 +19,10 @@ def scan_due_trackers() -> int:
     return len(ids)
 
 
+# ignore_result: the outcome is written to the database as a snapshot and nothing reads the task result.
+# It also means the API doesn't wait on the Redis result store when enqueueing (a down Redis stalled it for minutes).
 @celery.task(name="app.tasks.check_price", bind=True, max_retries=3, autoretry_for=(ProviderError,),
-             retry_backoff=True, retry_backoff_max=900)
+             retry_backoff=True, retry_backoff_max=900, ignore_result=True)
 def check_price(self, tracker_id: int) -> dict | None:
     with SessionLocal() as s:
         snap = check_tracker_by_id(s, tracker_id)

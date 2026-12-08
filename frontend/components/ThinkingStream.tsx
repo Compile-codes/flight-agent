@@ -13,7 +13,7 @@ export type Turn = {
 const PHASES = ["Reading your request", "Checking the details", "Finding airports", "Searching flights", "Ranking offers"];
 
 /** Turns a trace line from the agent into plain words, keeping the raw call beside it. */
-function describe(line: string): string {
+export function describe(line: string): string {
   const tool = line.match(/^tool (\w+)(?:\((.*)\))?/);
   if (tool) {
     const arg = tool[2]?.replace(/^'|'$/g, "");

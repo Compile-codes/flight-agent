@@ -30,6 +30,16 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:3000"
 
+    # Accounts. SECRET_KEY signs login tokens; without one, a random key is made per process,
+    # so everyone is signed out on restart. ADMIN_EMAILS (comma-separated) become admins when they register.
+    secret_key: str | None = None
+    token_ttl_hours: int = 168
+    admin_emails: str = ""
+
+    @property
+    def admin_email_set(self) -> set[str]:
+        return {e.strip().lower() for e in self.admin_emails.split(",") if e.strip()}
+
     @property
     def fallback_models(self) -> list[str]:
         return [m.strip() for m in self.llm_fallback_models.split(",") if m.strip()]

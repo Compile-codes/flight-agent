@@ -1,10 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SignInGate } from "@/components/Account";
 import { OfferCard } from "@/components/OfferCard";
 import { api, routeLabel, type Trip } from "@/lib/api";
 
 export default function TripsPage() {
+  return (
+    <div className="mx-auto max-w-4xl space-y-5 px-5 py-10">
+      <h1 className="text-3xl font-semibold tracking-tight">Saved trips</h1>
+      <SignInGate what="your saved trips"><Trips /></SignInGate>
+    </div>
+  );
+}
+
+function Trips() {
   const [trips, setTrips] = useState<Trip[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -27,8 +37,7 @@ export default function TripsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-5 px-5 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight">Saved trips</h1>
+    <div className="space-y-5">
       {error && <p className="text-sm text-warn">Could not load trips: {error}</p>}
       {notice && <p role="status" className="rounded-xl bg-good-soft px-4 py-2.5 text-sm text-good">{notice}</p>}
       {trips?.length === 0 && <p className="text-sm text-muted">No saved trips yet. Search for flights and pick “Save trip”.</p>}
